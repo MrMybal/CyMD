@@ -2,10 +2,12 @@
 id: shortcuts
 title: Raccourcis clavier
 description: Retrouvez les commandes clavier de l’éditeur et du manuel.
-section: Référence
+section: Utiliser CyMD
 parent: editing
 order: 40
-sourceRevision: 3
+previous: media
+next:
+sourceRevision: 5
 ---
 
 ## Raccourcis de l’éditeur {#editor}
@@ -28,6 +30,9 @@ Sur macOS, utilisez **Cmd** à la place de Ctrl pour les commandes d’édition.
 | Ctrl+Maj+V | Coller du texte brut |
 | Ctrl+clic | Ouvrir un lien |
 | F1 / Maj+F1 | Manuel / aide sur la vue actuelle |
+
 Les touches de fonction peuvent nécessiter **Fn** sur certains claviers.
 ## Dans le manuel {#reader}
-Tab et Maj+Tab passent d’une commande à l’autre. Entrée suit le lien sélectionné. Échap réduit une image agrandie. Recherchez les pages dans le champ en haut ou avec Ctrl+K ; le sélecteur de langue conserve les identifiants de page entre traductions.
+Tab et Maj+Tab passent d’une commande à l’autre. Entrée suit le lien sélectionné. **Ctrl+K** (**Cmd+K** sur macOS) ouvre la recherche ; effacez ses filtres de contenu ou de langage pour élargir les résultats. Le sélecteur de langue conserve la page actuelle. **Précédent/Suivant** suit le parcours conseillé ; l’arborescence et le fil d’Ariane indiquent la place de la page dans le manuel.
+
+**Échap** réduit une image ou un schéma agrandi et ferme la recherche. Les schémas disposent aussi d’une alternative textuelle. Ouvrez **Mon espace** pour les favoris et notes ; exportez-les avant d’effacer le stockage local du navigateur.

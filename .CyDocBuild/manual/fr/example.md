@@ -1,16 +1,36 @@
 ---
 id: example
 title: Document d’exemple
-description: Essayez des exemples Markdown dans un document modifiable.
-section: Guide utilisateur
+description: Créez, illustrez, enregistrez et rouvrez une note, puis explorez les exemples Markdown.
+section: Pour commencer
 parent: overview
-order: 35
-sourceRevision: 3
+order: 8
+previous: overview
+next: editing
+sourceRevision: 6
 ---
 
-Le tutoriel modifiable d’origine est conservé comme référence. **Aide → Document d’exemple** ouvre une copie modifiable sur ordinateur. Son Markdown est aussi inclus dans `DocData/examples/welcome.fr.md` dans cet export. Ces exemples décrivent la syntaxe de CyMD plutôt que celle du lecteur.
+Suivez ce tutoriel pour créer votre première note illustrée. **Aide → Document d’exemple** ouvre une copie modifiable sur ordinateur. Son Markdown est aussi inclus dans `DocData/examples/welcome.fr.md` dans cet export. Ces exemples décrivent la syntaxe de CyMD plutôt que celle du lecteur.
 
 CyMD est un bloc-notes **Markdown** : vous écrivez du texte simple, et il s'affiche mis en forme *en direct*, comme sur Discord. La syntaxe reste masquée en Live, même pendant la sélection. Utilisez les vues Brut ou Côte à côte pour modifier les balises ou la structure des tableaux.
+
+## Tutoriel : partager une note illustrée {#tutorial}
+
+**Objectif :** créer une courte note dont l’image reste visible après réouverture. **Prérequis :** un éditeur ouvert et un fichier image ou une capture copiée. Sur macOS, utilisez Cmd pour les raccourcis d’édition.
+
+```steps
+{"items":[{"title":"Créer une petite liste","body":"Ouvrez un nouvel onglet. Passez en **Brut** avec **Ctrl+3** et saisissez le Markdown ci-dessous.","result":"La source contient un titre, un paragraphe et deux tâches."},{"title":"Lire et modifier le résultat","body":"Passez en **Live** avec **Ctrl+1**, puis cliquez sur la première case de tâche.","result":"Le titre est mis en forme, les balises sont masquées et la tâche est cochée."},{"title":"Ajouter une image","body":"Collez une capture ou déposez un fichier image dans le document.","result":"L’image apparaît dans la note.","troubleshooting":"Si elle manque, vérifiez les [chemins et limites du navigateur](doc:troubleshooting#images)."},{"title":"Enregistrer et rouvrir","body":"Utilisez **Enregistrer sous** (**Ctrl+Maj+S**) pour enregistrer `Notes-voyage.cymd`. Fermez l’onglet enregistré et rouvrez ce fichier avec **Ctrl+O**.","result":"Le texte, la tâche cochée et l’image sont toujours présents. Partagez ce fichier .cymd.","troubleshooting":"Gardez l’éditeur ouvert si l’enregistrement échoue. Consultez l’[aide à l’enregistrement](doc:troubleshooting#saving)."}]}
+```
+
+| Ligne | Saisie dans la vue Brut |
+| --- | --- |
+| 1 | `# Notes de voyage` |
+| 2 | Laisser une ligne vide |
+| 3 | `À emporter :` |
+| 4 | `- [ ] Gourde` |
+| 5 | `- [ ] Appareil photo` |
+
+Pour un `.md` simple, partagez aussi le dossier des médias. Les rubriques suivantes restent une référence pour expérimenter avec le document d’exemple.
 
 ## Les quatre vues {#views}
 
@@ -22,8 +42,8 @@ CyMD est un bloc-notes **Markdown** : vous écrivez du texte simple, et il s'aff
 ## Onglets {#tabs}
 
 Chaque document s'ouvre dans un **onglet**, comme dans Chrome : Ctrl+T (nouveau), Ctrl+W (fermer), Ctrl+Tab (suivant).
-Glissez un onglet pour le réordonner, vers **une autre fenêtre** CyMD, ou **hors de la fenêtre** pour l'ouvrir dans une nouvelle fenêtre.
-Un fichier ouvert depuis l'explorateur arrive en onglet dans la fenêtre déjà ouverte.
+Glissez un onglet pour le réordonner. Sur ordinateur, déplacez-le vers **une autre fenêtre** CyMD, ou **hors de la fenêtre** pour l'ouvrir dans une nouvelle fenêtre.
+Un fichier ouvert depuis l'explorateur de bureau arrive en onglet dans la fenêtre déjà ouverte.
 
 ## Mise en forme {#formatting}
 
@@ -78,10 +98,10 @@ Pour ne pas afficher d'aperçu, entourez l'adresse de chevrons : <https://fr.wik
 
 **Markdown simple (.md)** : un fichier texte standard, lisible partout. Les images et vidéos sont lues dans le dossier du fichier et ses sous-dossiers (`![photo](images/photo.jpg)`). Les médias collés sont enregistrés dans un sous-dossier `assets/` à côté du fichier.
 
-**Document tout-en-un (.cymd)** : le texte, les images, les vidéos et les aperçus de liens réunis dans un seul fichier, facile à partager. Les aperçus restent visibles même sans connexion. C'est une archive ZIP : on peut l'ouvrir avec 7-Zip pour récupérer le Markdown.
+**Document tout-en-un (.cymd)** : le texte, les images, les vidéos et les aperçus de liens réunis dans un seul fichier, facile à partager. Les aperçus déjà mémorisés restent visibles sans connexion ; les vidéos en ligne nécessitent Internet. C'est une archive ZIP : on peut l'ouvrir avec 7-Zip pour récupérer le Markdown.
 
 Choisissez le format dans *Fichier → Enregistrer sous*.
 
 ## Langue et mises à jour {#preferences}
 
-Choisissez Français ou English dans la barre d’outils ou Affichage → Langue sur ordinateur. Aide → Rechercher des mises à jour consulte les releases stables dans la version Windows installée.
+Choisissez Français ou English dans la barre d’outils ou Affichage → Langue sur ordinateur. Aide → Rechercher des mises à jour utilise le moteur CyInstaller local dans les installations Windows/Linux et les copies portables complètes. Consultez [l’installation, les vérifications et la migration](doc:installation#updates).

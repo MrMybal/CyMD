@@ -2,10 +2,12 @@
 id: media
 title: Images, vidéos et liens
 description: Ajoutez des images et vidéos, collez du contenu et gérez les aperçus de liens.
-section: Guide utilisateur
+section: Utiliser CyMD
 parent: editing
 order: 30
-sourceRevision: 3
+previous: documents
+next: shortcuts
+sourceRevision: 5
 ---
 
 ## Insérer une image {#images}

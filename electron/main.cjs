@@ -18,6 +18,8 @@ const {
 const path = require('node:path')
 const fs = require('node:fs')
 const fsp = require('node:fs/promises')
+// Configure each portable copy before sessions, settings and the instance lock.
+require('./installation.cjs').configureStorage(app)
 const locale = require('./i18n.cjs').createTranslator()
 const { tr } = locale
 
@@ -64,19 +66,17 @@ const wins = new Map()
 const updates = require('./updates.cjs').createUpdates({
   app,
   tr,
-  updater: require('electron-updater').autoUpdater,
+  getLanguage: locale.getLanguage,
   showDialog: (options) => {
     const win = BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0]
     const settings = { title: tr('Mises à jour CyMD'), ...options }
     return win ? dialog.showMessageBox(win, settings) : dialog.showMessageBox(settings)
   },
   openExternal: (url) => shell.openExternal(url),
-  hasUnsaved: () => [...wins.values()].some((ctx) => ctx.dirty || !ctx.ready),
-  setProgress: (value) => {
-    for (const { win } of wins.values()) if (!win.isDestroyed()) win.setProgressBar(value)
-  },
 })
-app.on('before-quit', () => updates.stop())
+app.on('will-quit', () => updates.stop())
+// CyInstaller sends SIGTERM on Linux; normal quit preserves unsaved-document prompts.
+if (process.platform === 'linux') process.on('SIGTERM', () => app.quit())
 /** Dossiers racines dont le protocole cymd:// peut servir les fichiers. */
 const allowedRoots = new Set()
 
@@ -593,6 +593,8 @@ ipcMain.on('app:ready', async (e) => {
     ctx.win.webContents.send('tab:attach', payload, -1)
   }
   for (const p of ctx.pending.splice(0)) await loadIntoWindow(ctx, p)
+  await updates.confirm()
+  updates.start()
 })
 
 ipcMain.handle('help:open', (e, target) => {
@@ -799,7 +801,7 @@ ipcMain.handle('clipboard:readText', () => clipboard.readText())
 
 function filesFromArgv(argv, cwd) {
   const out = []
-  for (const a of argv) {
+  for (const a of require('./updates.cjs').updateLaunchArguments(argv).files) {
     if (!a || a.startsWith('-')) continue
     const p = path.resolve(cwd || process.cwd(), a)
     try {
@@ -831,13 +833,14 @@ if (!app.requestSingleInstanceLock()) {
     else pendingOpenFiles.push(filePath)
   })
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     let language = app.getLocale().toLowerCase().startsWith('fr') ? 'fr' : 'en'
     try {
       const saved = JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'language.json'), 'utf8')).language
       if (saved === 'fr' || saved === 'en') language = saved
     } catch { /* première ouverture ou préférence illisible */ }
     locale.setLanguage(language)
+    if (!await updates.startup()) { app.quit(); return }
     registerAssetProtocol()
     buildMenu()
     // Le lecteur YouTube intégré exige un Referer (erreur 153 sinon). Une page chargée
@@ -861,7 +864,6 @@ if (!app.requestSingleInstanceLock()) {
 
     // Tous les fichiers passés au lancement s'ouvrent en onglets d'une même fenêtre.
     createWindow({ files: [...filesFromArgv(process.argv.slice(1)), ...pendingOpenFiles] })
-    updates.start()
 
     app.on('activate', () => {
       if (wins.size === 0) createWindow()

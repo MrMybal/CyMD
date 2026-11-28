@@ -65,7 +65,7 @@ app.whenReady().then(async () => {
     await until(() => help.webContents.getURL().includes('#/en/overview'), 'English route')
     await until(() => evaluate(help, 'document.documentElement.lang==="en"'), 'English content')
     await evaluate(help, 'const input=document.querySelector("[data-header-search]"); input.focus(); input.value="save"; input.dispatchEvent(new Event("input",{bubbles:true}))')
-    await until(() => evaluate(help, '!!document.querySelector(".search-popover[open] .search-result")'), 'header search')
+    await until(() => evaluate(help, '!!document.querySelector(".search-dialog[open] .search-result")'), 'header search')
     help.webContents.sendInputEvent({ type:'keyDown', keyCode:'Escape' })
     help.webContents.sendInputEvent({ type:'keyUp', keyCode:'Escape' })
     help.webContents.sendInputEvent({ type:'keyDown', keyCode:'k', modifiers:['control'] })

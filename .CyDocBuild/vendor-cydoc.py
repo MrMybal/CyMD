@@ -1,5 +1,5 @@
 """Reduce an upstream npm pack archive to the files used by CyMD's manual.
-Usage: python scripts/vendor-cydoc.py input.tgz vendor/cydoc-0.1.0.tgz
+Usage: python .CyDocBuild/vendor-cydoc.py input.tgz .CyDocBuild/vendor/cydoc-0.2.0.tgz
 Upstream sources and licenses are copied unchanged; only package metadata is narrowed.
 """
 import io

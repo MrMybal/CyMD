@@ -2,9 +2,12 @@
 id: documents
 title: Fichiers, enregistrement et partage
 description: Enregistrez, rouvrez et partagez vos documents Markdown ou tout-en-un.
-section: Guide / Fichiers
+section: Utiliser CyMD
+parent: editing
 order: 20
-sourceRevision: 3
+previous: editing
+next: media
+sourceRevision: 5
 ---
 
 ## Choisir son format {#formats}
@@ -12,9 +15,10 @@ sourceRevision: 3
 | --- | --- | --- |
 | .md | Texte simple, Git, autres outils Markdown | Le fichier .md et son dossier assets |
 | .cymd | Notes illustrées dans un seul fichier | Le fichier .cymd |
+
 Utilisez **Fichier → Enregistrer sous** (**Ctrl+Maj+S**) pour changer de format. Le Markdown simple conserve son encodage, son BOM et ses fins de ligne LF/CRLF.
 ```diagram
-{"type":"flow","title":"Contenu d’un document .cymd","nodes":[{"id":"n0","label":"Texte Markdown","x":0,"y":20,"width":210},{"id":"n1","label":"Images et aperçus","x":270,"y":20,"width":210},{"id":"n2","label":"Archive ZIP .cymd","x":540,"y":20,"width":210}],"edges":[{"from":"n0","to":"n1"},{"from":"n1","to":"n2"}]}
+{"type":"flow","title":"Contenu d’un document .cymd","nodes":[{"id":"n0","label":"Texte Markdown","x":0,"y":0,"width":210},{"id":"n1","label":"Images et aperçus","x":0,"y":140,"width":210},{"id":"n2","label":"Archive ZIP .cymd","x":330,"y":70,"width":210}],"edges":[{"from":"n0","to":"n2"},{"from":"n1","to":"n2"}],"description":"Le texte et les ressources référencées sont réunis dans une archive ; les images ne sont pas une étape d’export distincte."}
 ```
 Le schéma montre les contenus regroupés, et non des étapes d’export manuel.
 ## Enregistrer son travail {#saving}

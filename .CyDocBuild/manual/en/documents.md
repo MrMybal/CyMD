@@ -2,9 +2,12 @@
 id: documents
 title: Files, saving and sharing
 description: Save, reopen and share Markdown or all-in-one documents.
-section: Guide / Files
+section: Using CyMD
+parent: editing
 order: 20
-revision: 3
+previous: editing
+next: media
+revision: 5
 ---
 
 ## Choose your format {#formats}
@@ -12,9 +15,10 @@ revision: 3
 | --- | --- | --- |
 | .md | Plain text, Git, other Markdown tools | The .md file and its assets folder |
 | .cymd | Illustrated notes, a single portable file | The .cymd file |
+
 Use **File → Save as** (**Ctrl+Shift+S**) to switch formats. Plain Markdown preserves its encoding, BOM and LF/CRLF line endings.
 ```diagram
-{"type":"flow","title":"How a .cymd document is saved","nodes":[{"id":"n0","label":"Markdown text","x":0,"y":20,"width":210},{"id":"n1","label":"Images and previews","x":270,"y":20,"width":210},{"id":"n2","label":".cymd ZIP archive","x":540,"y":20,"width":210}],"edges":[{"from":"n0","to":"n1"},{"from":"n1","to":"n2"}]}
+{"type":"flow","title":"How a .cymd document is saved","nodes":[{"id":"n0","label":"Markdown text","x":0,"y":0,"width":210},{"id":"n1","label":"Images and previews","x":0,"y":140,"width":210},{"id":"n2","label":".cymd ZIP archive","x":330,"y":70,"width":210}],"edges":[{"from":"n0","to":"n2"},{"from":"n1","to":"n2"}],"description":"Text and referenced resources are combined into one archive; images are not a separate export step."}
 ```
 The diagram shows the contents brought together, not separate manual export steps.
 ## Save safely {#saving}

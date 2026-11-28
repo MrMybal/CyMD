@@ -2,10 +2,12 @@
 id: media
 title: Images, videos and links
 description: Add images and videos, paste content and manage link previews.
-section: User guide
+section: Using CyMD
 parent: editing
 order: 30
-revision: 3
+previous: documents
+next: shortcuts
+revision: 5
 ---
 
 ## Insert an image {#images}

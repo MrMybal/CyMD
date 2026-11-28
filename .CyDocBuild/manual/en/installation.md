@@ -2,24 +2,45 @@
 id: installation
 title: Installation and updates
 description: Choose a package and update the desktop application.
-section: Reference
-order: 50
-revision: 3
+section: Start here
+parent: overview
+order: 5
+previous: overview
+next: example
+revision: 6
 ---
 
 ## Choose a package {#packages}
-| System | Portable option | Installer | Architecture |
-| --- | --- | --- | --- |
-| Windows | Portable .exe | NSIS .exe | x64 |
-| macOS | .zip containing .app | .dmg; copy to Applications | Universal, Intel + Apple Silicon |
-| Linux | .AppImage | .deb for Debian/Ubuntu | x64 |
-Make an AppImage executable (`chmod +x CyMD-*.AppImage`). FUSE support may be required by the distribution. Install .deb with the system package manager.
-Apple Developer ID/notarization and Windows signing are not configured in this project. Android is not currently supported.
+
+CyMD 0.1.8 provides Windows x64 and Linux x64 packages. Download them from [GitHub Releases](https://github.com/MrMybal/CyMD/releases/tag/v0.1.8).
+
+| System | Install | Portable |
+| --- | --- | --- |
+| Windows x64 | `CyMD-0.1.8-win-x64-setup.exe` | `CyMD-0.1.8-win-x64-portable.zip` |
+| Linux x64 | `CyMD-0.1.8-linux-x64-setup.run` or `CyMD-0.1.8-linux-x64.deb` | `CyMD-0.1.8-linux-x64-portable.zip` |
+
+Windows: run the setup, or extract the entire portable ZIP and start **CyMD.exe**. Linux: make the .run executable (`chmod +x CyMD-*-setup.run`) and run it, or install the downloaded .deb with your package manager. For the portable ZIP, extract it fully and start **cymd**. Keep the whole folder, including `_cyinstall/`. Linux requires the desktop libraries listed by the .deb; on systems restricting unprivileged user namespaces, an administrator may need to configure a scoped Electron/AppArmor policy. Do not disable the system sandbox globally.
+
+There is no locally built macOS package for 0.1.8. macOS remains a source-build target. Windows packages have no Authenticode signature. Android is not supported.
+
 ## Updates {#updates}
-Installed Windows checks for a stable GitHub release about 15 seconds after startup. **Help → Check for updates** also starts a check. Download and installation require confirmation. Unsaved documents prevent installation.
-“Later” retains the download; use the same menu to resume. Closing CyMD normally does not install an update.
-Portable Windows, macOS, Linux and development builds open the releases page for manual installation. An old version without the updater needs a manual installation first.
-Updates need Internet; the installed manual does not. Replacing the application also replaces its bundled manual.
+
+Installed and portable Windows/Linux copies use **Help → Check for updates** and their own `_cyinstall/` engine. Automatic checking starts about 15 seconds after initialization and respects its interval. The CyInstaller window shows notes, downloads, verification and installation. **Later** leaves CyMD running. A .deb installation downloads a verified .deb from GitHub and delegates local installation to APT; no publisher APT repository is added.
+
+This release explicitly uses **GitHub mode**: GitHub HTTPS and SHA-256 checks, **without a cryptographic release signature** or an embedded GitHub token. The public application repository provides the update assets. A failed check is an error, not proof that the application is up to date.
+
+Save your work when asked to close. Normal save/cancel prompts remain active. CyMD confirms a successful startup after updating; repeated unconfirmed starts can offer rollback. Rollback is available when a previous version was retained by a successful update. Documents and the declared user-data folders are preserved.
+
+Portable copies store settings in **UserData/config**, browser cache in **UserData/cache**, and logs in **UserData/logs**. Move or back up the **entire folder**, including UserData and _cyinstall. Each copy updates independently and retains its own data. **CyInstallerUpdate** (.exe on Windows) is the bundled standalone updater. The user-facing **-portable.zip** is the first-download archive; **-portable-payload.zip** is for the updater.
+
+## Move from 0.1.6 or an older installation {#migration}
+
+The published legacy packages require a **manual first migration**. Save and close the old copy; back up documents and existing settings outside program folders. On Windows the installed settings remain in `%APPDATA%/cymd`; Linux retains its normal XDG config location. Run the official setup in a separate empty folder, or extract the complete new portable archive into a separate folder. Old single-file Windows portable builds used the ordinary app profile; copy the useful settings explicitly to UserData/config after closing both copies. Never overwrite an existing portable profile blindly.
+
+No legacy uninstaller or automatic data deletion is performed. Keep the old copy and backup until you have checked the new installation. Do not let an old uninstaller delete shared settings. Do not install a .deb over an existing .run directory.
+
+**Existing CyInstaller Ed25519/root installations:** an ordinary update cannot downgrade their adopted trust policy to GitHub mode. The local, unpublished 0.1.7 test builds used Ed25519. They require a separate verified GitHub-mode installation, with an external backup and preserved settings/documents; this release does not bypass their trust checks. No Ed25519/root CyInstaller release was publicly distributed for CyMD before 0.1.8.
+
 ## Browser and plugin {#web}
-The browser edition requires no installation. In its documentation dialog, **Download the offline manual** saves a ZIP: extract the whole directory, then open **Documentation.html** using a file URL. The same export is included in the plugin.
-Browser security prevents a hosted webpage from opening arbitrary local file URLs. Its embedded help uses the same bundled reader under the host URL; the extracted manual and desktop app open it directly with file://.
+
+The browser edition needs no installation. **Download the offline manual** saves a ZIP: extract the entire directory and open **Documentation.html** directly. The plugin includes the same export. Hosted help stays under the host URL; the desktop and extracted manual work through `file://` without a server.

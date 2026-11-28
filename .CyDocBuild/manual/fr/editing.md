@@ -2,10 +2,21 @@
 id: editing
 title: Écrire et mettre en forme
 description: Choisissez une vue, mettez le texte en forme et sélectionnez le contenu.
-section: Guide / Rédaction
+section: Utiliser CyMD
 order: 10
-sourceRevision: 3
+previous: example
+next: documents
+sourceRevision: 5
 ---
+
+Choisissez une vue selon votre tâche. Les quatre utilisent le même document ; changer de vue conserve le texte et l’historique d’annulation.
+
+| Votre tâche | Vue | Raccourci |
+| --- | --- | --- |
+| Écrire des notes mises en forme | Live | Ctrl+1 |
+| Comparer la syntaxe au résultat | Côte à côte | Ctrl+2 |
+| Corriger un lien ou un tableau | Brut | Ctrl+3 |
+| Relire sans modifier | Lecture | Ctrl+4 |
 
 ## Live : écrire sans les balises {#live}
 **Ctrl+1** active Live. Titres, gras, images, tâches et tableaux sont affichés directement. Les balises Markdown restent masquées, même pendant la sélection. Glissez pour sélectionner le texte ; la barre flottante permet d’appliquer gras, italique, souligné, barré, citation, code, spoiler et lien.

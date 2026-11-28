@@ -1,7 +1,7 @@
 {
   "name": "cymd",
   "productName": "CyMD",
-  "version": "0.1.6",
+  "version": "0.1.8",
   "description": "Ã‰diteur et lecteur Markdown : aperÃ§u en direct, images, vidÃ©os et aperÃ§us de liens.",
   "author": "Cyberalien",
   "homepage": "https://github.com/MrMybal/CyMD",
@@ -26,19 +26,13 @@
     "docs:build": "node .CyDocBuild/build.mjs",
     "docs:check": "npm run docs:build && node --test .CyDocBuild/help.test.cjs",
     "test:help": "electron .CyDocBuild/smoke.cjs",
+    "test:reader": "electron .CyDocBuild/reader-smoke.cjs",
     "pretest": "npm run docs:build",
     "pages:check": "node .CyDocBuild/verify-pages.mjs && node scripts/verify-website.mjs",
-    "preview:pages": "node scripts/preview-pages.mjs"
+    "preview:pages": "node scripts/preview-pages.mjs",
+    "release:cyinstaller": "node scripts/cyinstaller-release.mjs"
   },
   "build": {
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "MrMybal",
-        "repo": "CyMD",
-        "releaseType": "release"
-      }
-    ],
     "appId": "fr.cyberalien.cymd",
     "productName": "CyMD",
     "directories": {
@@ -52,6 +46,7 @@
       "dist/**",
       "electron/main.cjs",
       "electron/updates.cjs",
+      "electron/installation.cjs",
       "electron/i18n.cjs",
       "locales/*.json",
       "electron/preload.cjs",
@@ -84,15 +79,7 @@
     ],
     "win": {
       "icon": "build/icon.ico",
-      "target": [
-        "nsis",
-        "portable"
-      ]
-    },
-    "nsis": {
-      "artifactName": "CyMD-Setup-${version}-${arch}.${ext}",
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "target": ["dir"]
     },
     "portable": {
       "artifactName": "CyMD-Portable-${version}-${arch}.${ext}"
@@ -107,15 +94,23 @@
       "category": "public.app-category.productivity"
     },
     "linux": {
+      "executableName": "cymd",
       "artifactName": "CyMD-${version}-Linux-${arch}.${ext}",
       "icon": "build/icon.png",
       "maintainer": "Cyberalien <9800352+MrMybal@users.noreply.github.com>",
-      "target": [
-        "AppImage",
-        "deb"
-      ],
+      "target": ["dir"],
       "category": "Office"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "build/cymd.ico",
+        "to": "cymd.ico"
+      },
+      {
+        "from": ".cyinstaller/licenses",
+        "to": "CyInstaller-licenses"
+      }
+    ]
   },
   "devDependencies": {
     "@codemirror/commands": "^6.11.1",
@@ -129,7 +124,7 @@
     "@lezer/highlight": "^1.2.3",
     "@lezer/markdown": "^1.7.2",
     "@types/turndown": "^5.0.6",
-    "cydoc": "file:.CyDocBuild/vendor/cydoc-0.1.0.tgz",
+    "cydoc": "file:.CyDocBuild/vendor/cydoc-0.2.0.tgz",
     "dompurify": "^3.4.15",
     "electron": "^44.4.2",
     "electron-builder": "^26.15.3",
@@ -141,8 +136,5 @@
     "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"
-  },
-  "dependencies": {
-    "electron-updater": "^6.8.9"
   }
 }

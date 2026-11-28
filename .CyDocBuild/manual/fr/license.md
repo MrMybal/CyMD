@@ -2,10 +2,12 @@
 id: license
 title: Licences
 description: Consultez la licence de l’application et les mentions des composants tiers.
-section: Référence
-parent: installation
+section: Aide et référence
+parent: troubleshooting
 order: 70
-sourceRevision: 3
+previous: troubleshooting
+next:
+sourceRevision: 5
 ---
 
 ## Licences {#licenses}

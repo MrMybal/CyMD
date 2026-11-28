@@ -2,10 +2,21 @@
 id: editing
 title: Write and format
 description: Choose a view, format text and select rendered content.
-section: Guide / Writing
+section: Using CyMD
 order: 10
-revision: 3
+previous: example
+next: documents
+revision: 5
 ---
+
+Choose a view for the task below. All four use the same document; changing views preserves your text and undo history.
+
+| Your task | View | Shortcut |
+| --- | --- | --- |
+| Write formatted notes | Live | Ctrl+1 |
+| Compare syntax with the result | Side by side | Ctrl+2 |
+| Repair a link or table structure | Source | Ctrl+3 |
+| Review without editing | Read | Ctrl+4 |
 
 ## Live: write without markers {#live}
 **Ctrl+1** selects Live. Headings, bold, images, tasks and tables are rendered directly. Markdown markers remain hidden, including while selecting text. Drag to select text; the floating toolbar applies bold, italic, underline, strikethrough, quotes, code, spoilers and links.
@@ -20,10 +31,10 @@ Tables are rendered blocks: select their displayed contents to copy them. Switch
 ```
 ## Source {#raw}
 **Ctrl+3** shows plain Markdown. Edit markers, table rows and code fences here. Changing views does not convert or discard your document.
-## Reading {#read}
+## Read {#read}
 **Ctrl+4** displays the document without text editing. Double-click the document to return to editing. Use this view to review a document before sharing.
 ```image
-{"id":"reading-editor","src":"assets/cymd-read-en.jpg","alt":"Reading view with tasks, quote, table and highlighted code","controls":"minimal"}
+{"id":"reading-editor","src":"assets/cymd-read-en.jpg","alt":"Read view with tasks, quote, table and highlighted code","controls":"minimal"}
 ```
 ## Common formatting {#formatting}
 Select text before clicking a toolbar button. **Ctrl+B**, **Ctrl+I**, **Ctrl+U**, **Ctrl+E** and **Ctrl+K** apply bold, italic, underline, inline code and links. Use the heading menu to choose a level. **#** toggles line numbers.

@@ -12,19 +12,21 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>AGPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="release-notes.md#changements"><strong>0.1.6</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyMD/releases/tag/v0.1.6"><strong>Télécharger</strong></a><br><sub>Windows · macOS · Linux</sub></p>
+      <p><sub>Version</sub><br><a href="release-notes.md#changements"><strong>0.1.8</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyMD/releases/tag/v0.1.8"><strong>Télécharger</strong></a><br><sub>Windows · macOS · Linux</sub></p>
     </td>
   </tr>
 </table>
 
 <h1 align="center">CyMD</h1>
 
+> **0.1.8 :** les setups Windows/Linux et ZIP portables complets utilisent CyInstaller en mode GitHub HTTPS/SHA-256, sans signature cryptographique de release. [Migration et récupération](docs/cyinstaller.md).
+
 Éditeur et lecteur Markdown pour les notes de projet, les guides illustrés et les fichiers README. CyMD réunit une interface familière de bloc-notes, un rendu en direct et des documents locaux sur Windows, macOS, Linux et dans le navigateur.
 
-> **EN DÉVELOPPEMENT · 0.1.6**
+> **EN DÉVELOPPEMENT · 0.1.8**
 >
-> Version de développement publiée, avec une icône dédiée aux documents `.cymd` sur Windows et macOS. Gardez une sauvegarde des fichiers importants. Consultez les [notes de version et limites documentées](release-notes.md#changements).
+> Version de développement avec mises à jour CyInstaller, archives portables complètes et manuel bilingue hors ligne. Gardez une sauvegarde des fichiers importants. Consultez les [notes de version et limites documentées](release-notes.md#changements).
 
 <a id="aperçu-de-lapplication"></a>
 <a id="écrire-en-mode-live"></a>
@@ -125,41 +127,42 @@ regroupés dans le `.cymd`, ou extraits à côté du `.md`.
 ### Documentation
 
 Ouvrez **Aide → Documentation CyMD**, utilisez le bouton livre ou appuyez sur **F1**.
-**Maj+F1** ouvre l’aide de la vue actuelle. Le manuel CyDoc bilingue comprend captures,
-zoom, schémas SVG, recherche, exemples et protocole d’intégration du plugin.
+**Maj+F1** ouvre l’aide de la vue actuelle. Le manuel français/anglais complet utilise
+**CyDoc 0.2.0** (commit `9837f81`) : arborescence et parcours de lecture, recherche
+par section, tutoriels illustrés avec résultats attendus, schémas avec alternative
+textuelle et agrandissement dans la fenêtre. **Mon espace** regroupe favoris et notes.
 Sur ordinateur, le lecteur livré s’ouvre en `file://`, sans Internet ni serveur.
 L’aide web/plugin propose aussi un ZIP hors ligne : extrayez-le puis ouvrez `Documentation.html`.
+
+[Prise en main](https://mrmybal.github.io/CyMD/Documentation/Documentation.html#/fr/overview/getting-started) ·
+[Suivre le tutoriel](https://mrmybal.github.io/CyMD/Documentation/Documentation.html#/fr/example/tutorial) ·
+[Résoudre un problème](https://mrmybal.github.io/CyMD/Documentation/Documentation.html#/fr/troubleshooting).
+Les adresses existantes du manuel et de l’aide contextuelle restent valides.
 
 ---
 
 ## Installation
 
-Node.js n’est pas nécessaire pour utiliser l’application téléchargée. Choisissez un paquet dans la [release 0.1.6](https://github.com/MrMybal/CyMD/releases/tag/v0.1.6).
+Node.js n’est pas nécessaire pour utiliser l’application téléchargée. Choisissez un paquet dans la [release 0.1.8](https://github.com/MrMybal/CyMD/releases/tag/v0.1.8).
 
 <a id="formats-distribués"></a>
 
 | Système | Sans installation | Installeur | Architecture |
 | --- | --- | --- | --- |
-| Windows | [Portable .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.6/CyMD-Portable-0.1.6-x64.exe) | [NSIS .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.6/CyMD-Setup-0.1.6-x64.exe) | x64 |
-| macOS | [ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.6/CyMD-0.1.6-macOS-universal.zip) | [DMG](https://github.com/MrMybal/CyMD/releases/download/v0.1.6/CyMD-0.1.6-macOS-universal.dmg) | Intel + Apple Silicon |
-| Linux | [AppImage](https://github.com/MrMybal/CyMD/releases/download/v0.1.6/CyMD-0.1.6-Linux-x86_64.AppImage) | [DEB](https://github.com/MrMybal/CyMD/releases/download/v0.1.6/CyMD-0.1.6-Linux-amd64.deb) | x64 |
+| Windows x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-win-x64-portable.zip) | [Setup .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-win-x64-setup.exe) | x64 |
+| macOS | Compilation depuis les sources en 0.1.8 | Aucun paquet compilé localement | — |
+| Linux x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64-portable.zip) | [.run](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64-setup.run) · [.deb](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64.deb) | x64 |
 
-1. **Windows** — Lancez l’installeur et choisissez un dossier d’installation, ou démarrez l’exécutable portable.
-2. **macOS** — Ouvrez le DMG et glissez CyMD dans Applications, ou extrayez le ZIP. Intel et Apple Silicon sont inclus.
-3. **Linux** — Rendez l’AppImage exécutable (`chmod +x CyMD-*.AppImage`), ou installez le DEB avec votre gestionnaire de paquets. L’AppImage peut nécessiter FUSE.
 
 Les paquets Windows et macOS ne disposent pas de signature de distribution ; les paquets macOS ne sont pas notarisés. Il n’existe pas de version Android native. L’icône des documents `.cymd` est associée par les installeurs Windows et les paquets macOS ; Linux conserve une icône générique et la version Windows portable n’enregistre pas d’association de fichiers.
 
 ### Mises à jour
 
-La version Windows installée recherche une nouvelle release stable GitHub 15 secondes après le
-démarrage. **Aide → Rechercher des mises à jour…** permet aussi de lancer la recherche manuellement.
-Le téléchargement et le redémarrage demandent confirmation. L'installation est bloquée tant qu'une
-fenêtre contient des documents non enregistrés. « Plus tard » conserve le téléchargement ; la même
-commande permet de reprendre l'installation. Fermer normalement CyMD n'installe pas la mise à jour.
+Les installations et copies portables complètes Windows/Linux utilisent leur propre moteur **CyInstaller** via **Aide → Rechercher des mises à jour**. Cette release fixe `signing.mode: github` : HTTPS GitHub et SHA-256, sans signature cryptographique de release ni jeton embarqué. Les demandes d’enregistrement/annulation, `--cy-updated-from`, la confirmation du démarrage et le retour arrière sont conservés. Les mises à jour .deb utilisent le .deb GitHub vérifié via APT local, sans ajouter de dépôt éditeur.
 
-La version portable, les autres systèmes et le mode développement proposent d'ouvrir les
-[releases GitHub](https://github.com/MrMybal/CyMD/releases) pour une installation manuelle.
+Extrayez tout le ZIP portable et lancez CyMD.exe (Windows) ou cymd (Linux). Réglages, cache et journaux restent dans **UserData/** ; déplacez le dossier entier. **CyInstallerUpdate** peut mettre à jour directement cette copie. Le `-portable-payload.zip` est destiné à l’updater, pas au premier téléchargement.
+
+Les anciens paquets publiés nécessitent une première migration manuelle dans un dossier vide distinct. Les réglages Windows installés restent dans `%APPDATA%/cymd` ; Linux conserve sa configuration XDG. Les installations Ed25519/autorité racine existantes, dont les tests 0.1.7 non publiés, refusent une réduction ordinaire de confiance vers GitHub : utilisez une installation distincte vérifiée et une sauvegarde externe. [Migration et récupération](docs/cyinstaller.md).
 
 ### Version navigateur
 
@@ -187,10 +190,10 @@ npm run dev        # Electron + Vite avec rechargement à chaud
 npm run dev:web    # version navigateur seule (http://localhost:5173)
 npm run build      # vérification TypeScript + build de production (dist/)
 npm start          # build puis lance Electron sur dist/
-npm run dist       # installeur (NSIS + portable sous Windows) dans release/
-npm run dist:win   # Windows : portable + NSIS, à lancer sur Windows
+npm run dist       # payload natif ; puis release:cyinstaller sur Windows/Linux
+npm run dist:win   # Windows : portable + payload, à lancer sur Windows
 npm run dist:mac   # macOS : DMG + ZIP universal, à lancer sur macOS
-npm run dist:linux # Linux : AppImage + DEB x64, à lancer sur Linux
+npm run dist:linux # payload Linux x64 ; à lancer sous Linux/WSL
 npm run dist:dir   # application non empaquetée dans release/, pour tester
 ```
 
@@ -237,11 +240,17 @@ Les icônes de document utilisent le logo d’origine sur une feuille repliée. 
 
 ### Préparer une release
 
-Mettez à jour la version de l’application dans `package.json` et `package-lock.json`, la version et les liens de téléchargement de la vitrine, ainsi que `release-notes.md`. La génération du manuel synchronise sa version avec l’application. Committez, créez le tag `vX.Y.Z`, puis poussez lorsque vous êtes prêt à publier. Le workflow de bureau construit et teste les trois plateformes et crée une release brouillon. Validez les paquets et les fichiers `latest*.yml` correspondants avant publication. Un lancement manuel du workflow produit uniquement des artefacts de compilation.
+Harmonisez versions du paquet/verrouillage, changelog, manuel et téléchargements. Compilez/testez localement sur chaque cible native ; utilisez le moteur vérifié figé dans `.cyinstaller/engine.json` avec `npm run release:cyinstaller`, sans --key. Fusionnez les métadonnées Windows/Linux avec `scripts/merge-release.mjs`, conservez tous les fichiers et vérifiez les SHA-256. Committez/taguez/poussez les sources relues. Inspectez et désactivez temporairement les workflows concernés avant publication sans Actions, puis restaurez leur état initial. Voir [l’intégration de release](docs/cyinstaller.md).
 
 ### Vitrine et documentation hors ligne
 
 `npm run build:pages` génère la vitrine, l’éditeur web, le manuel CyDoc bilingue complet et l’archive des sources dans `output/pages/`. `npm run preview:pages` lance l’aperçu local. Consultez le [guide de la vitrine](website/README.md). GitHub Pages utilise le workflow **Web editor and documentation** ; la source Pages du dépôt doit être GitHub Actions. Aucune commande de compilation locale ne publie de contenu.
+
+Pour le manuel seul, lancez `npm run docs:check` ; après `npm run build`, utilisez
+`npm run test:reader` pour vérifier le lecteur hors ligne extrait dans des fenêtres
+Electron masquées. Le ZIP généré est `public/CyMD-help.zip`. Les sources et consignes
+de maintenance restent dans [`.CyDocBuild/`](.CyDocBuild/MAINTENANCE.md) ; les consignes
+IA sont exportées séparément dans `Documentation/DocAI.md`.
 
 </details>
 
@@ -284,8 +293,8 @@ Certains paquets déclarés comme dépendances de développement sont intégrés
 | [Lucide / Feather](https://github.com/lucide-icons/lucide) | [ISC + MIT](https://github.com/lucide-icons/lucide/blob/main/LICENSE) | Icônes de l’interface ; les icônes issues de Feather conservent leurs notices MIT. |
 | [Turndown](https://github.com/mixmark-io/turndown) | [MIT](https://github.com/mixmark-io/turndown/blob/master/LICENSE) | Conversion du HTML collé en Markdown ; à l’exécution. |
 | [turndown-plugin-gfm](https://github.com/domchristie/turndown-plugin-gfm) | [MIT](https://github.com/domchristie/turndown-plugin-gfm/blob/master/LICENSE) | Tableaux, tâches et texte barré dans le HTML collé ; à l’exécution. |
-| [electron-updater / electron-builder](https://github.com/electron-userland/electron-builder) | [MIT](https://github.com/electron-userland/electron-builder/blob/master/LICENSE) | L’updater s’exécute dans l’application ; builder produit les paquets à la compilation. |
-| [CyDoc](https://github.com/MrMybal/CyDoc) | [MIT](https://mrmybal.github.io/CyMD/Documentation/DocData/CyDoc-LICENSE.txt) | Génère le manuel ; lecteur et module image intégrés. L’accès aux sources est restreint. |
+| [electron-builder](https://github.com/electron-userland/electron-builder) | [MIT](https://github.com/electron-userland/electron-builder/blob/master/LICENSE) | Produit les paquets portables et par plateforme à la compilation ; l’ancien updater est retiré en développement 0.1.7. |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc/tree/9837f81) | [MIT](https://mrmybal.github.io/CyMD/Documentation/DocData/CyDoc-LICENSE.txt) | Génère le manuel ; lecteur et module image intégrés depuis le commit figé 9837f81. |
 | [marked](https://github.com/markedjs/marked) | [MIT](https://github.com/markedjs/marked/blob/master/LICENSE) | Compilation Markdown CyDoc ; uniquement à la génération. |
 | [PrismJS](https://github.com/PrismJS/prism) | [MIT](https://github.com/PrismJS/prism/blob/master/LICENSE) | Coloration du code CyDoc ; uniquement à la génération. |
 | [esbuild](https://github.com/evanw/esbuild) | [MIT](https://github.com/evanw/esbuild/blob/main/LICENSE.md) | Assemblage de CyDoc et des liens d’aide ; uniquement à la génération. |

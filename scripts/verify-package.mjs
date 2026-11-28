@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module'
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, basename } from 'node:path'
+import { join, basename, dirname } from 'node:path'
 import assert from 'node:assert/strict'
 
 const require = createRequire(import.meta.url)
@@ -24,10 +24,15 @@ for (const archive of found) {
   assert.equal(packed.version, pkg.version)
   assert.equal(packed.main, pkg.main)
   assert.equal(packed.license, 'AGPL-3.0-only')
-  for (const file of ['LICENSE', 'electron/main.cjs', 'electron/preload.cjs', 'electron/updates.cjs', 'electron/i18n.cjs', 'electron/help.cjs', 'locales/en.json']) {
+  assert.deepEqual(readFileSync(join(dirname(archive), 'cymd.ico')), readFileSync('build/cymd.ico'))
+  for (const notice of readdirSync('.cyinstaller/licenses')) {
+    assert.deepEqual(readFileSync(join(dirname(archive), 'CyInstaller-licenses', notice)), readFileSync(join('.cyinstaller/licenses', notice)))
+  }
+  for (const file of ['LICENSE', 'electron/main.cjs', 'electron/preload.cjs', 'electron/updates.cjs', 'electron/installation.cjs', 'electron/i18n.cjs', 'electron/help.cjs', 'locales/en.json']) {
     assert.deepEqual(asar.extractFile(archive, file), readFileSync(file), `Packaged source differs: ${file}`)
   }
   assert.ok(entries.includes('dist/index.html'))
+  assert.ok(!entries.some(entry => entry.startsWith('node_modules/electron-updater/')), 'Legacy updater must not be shipped')
   function docFiles(dir, prefix = '') {
     return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory()
       ? docFiles(join(dir, entry.name), prefix + entry.name + '/') : [prefix + entry.name])

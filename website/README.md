@@ -2,6 +2,12 @@
 
 The static showcase is generated at output/pages/index.html. The unchanged web editor remains at editor.html; the complete CyDoc export stays at Documentation/Documentation.html. Desktop and plugin builds do not include the showcase.
 
+The bilingual manual uses CyDoc 0.2.0 at commit 9837f81. Existing page and section
+addresses are preserved; help links target Documentation.html hash routes. See
+[manual maintenance](../.CyDocBuild/MAINTENANCE.md) for authoring and offline checks.
+Extract CyMD-help.zip and open Documentation.html directly; DocAI.md remains separate
+from the human manual.
+
 ## Build and preview
 
 - npm run build:pages: regenerate the offline manual, build the editor, build the showcase and check both distributions.

@@ -173,5 +173,8 @@
   "Formats et enregistrement": "Formats and saving",
   "Raccourcis clavier": "Keyboard shortcuts",
   "Intégration dans une application": "Embed in an application",
-  "La documentation locale est indisponible. Réinstallez le paquet complet de CyMD.": "Local documentation is unavailable. Reinstall the complete CyMD package."
+  "La documentation locale est indisponible. Réinstallez le paquet complet de CyMD.": "Local documentation is unavailable. Reinstall the complete CyMD package.",
+  "CyInstaller a signalé une erreur. Réessayez ou réparez l’installation avec le setup officiel.": "CyInstaller reported an error. Retry or repair the installation using the official setup.",
+  "Résultat hors ligne : dernière vérification disponible en cache.": "Offline result: the most recent cached check.",
+  "Cette copie n’est pas gérée par CyInstaller. Sur Windows, installez le setup officiel dans un dossier vide distinct. Sur macOS ou Linux, téléchargez le nouveau paquet. Vos documents et réglages sont conservés.": "This copy is not managed by CyInstaller. On Windows, use the official setup in a separate empty folder. On macOS or Linux, download the new package. Your documents and settings are preserved."
 }

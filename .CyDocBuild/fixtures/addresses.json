@@ -1,0 +1,329 @@
+{
+  "aliases": {
+    "guide": "overview",
+    "open-guide": "overview",
+    "Bienvenue.md": "overview",
+    "Welcome.md": "overview",
+    "Guide CyMD.md": "overview",
+    "development": "overview#help",
+    "translation-report": "overview#help",
+    "source-src-doc-cymd-ts": "documents#formats",
+    "source-src-doc-document-ts": "documents#formats",
+    "source-src-doc-media-ts": "media#images",
+    "source-src-doc-paths-ts": "documents#opening"
+  },
+  "pages": [
+    {
+      "id": "documents",
+      "locale": "en",
+      "anchors": [
+        "formats",
+        "saving",
+        "opening",
+        "html",
+        "browser"
+      ],
+      "media": []
+    },
+    {
+      "id": "editing",
+      "locale": "en",
+      "anchors": [
+        "live",
+        "split",
+        "raw",
+        "read",
+        "formatting",
+        "tabs",
+        "preferences"
+      ],
+      "media": [
+        "live-editor",
+        "split-editor",
+        "reading-editor"
+      ]
+    },
+    {
+      "id": "example",
+      "locale": "en",
+      "anchors": [
+        "views",
+        "tabs",
+        "formatting",
+        "media",
+        "previews",
+        "saving",
+        "preferences",
+        "L1",
+        "L2"
+      ],
+      "media": []
+    },
+    {
+      "id": "installation",
+      "locale": "en",
+      "anchors": [
+        "packages",
+        "updates",
+        "migration",
+        "web"
+      ],
+      "media": []
+    },
+    {
+      "id": "integration",
+      "locale": "en",
+      "anchors": [
+        "build",
+        "open",
+        "save",
+        "example",
+        "limits",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17"
+      ],
+      "media": []
+    },
+    {
+      "id": "license",
+      "locale": "en",
+      "anchors": [
+        "licenses"
+      ],
+      "media": []
+    },
+    {
+      "id": "media",
+      "locale": "en",
+      "anchors": [
+        "images",
+        "paste",
+        "video",
+        "previews",
+        "L1",
+        "code-2-L1"
+      ],
+      "media": []
+    },
+    {
+      "id": "overview",
+      "locale": "en",
+      "anchors": [
+        "getting-started",
+        "interface",
+        "help",
+        "accessibility"
+      ],
+      "media": [
+        "interface"
+      ]
+    },
+    {
+      "id": "shortcuts",
+      "locale": "en",
+      "anchors": [
+        "editor",
+        "reader"
+      ],
+      "media": []
+    },
+    {
+      "id": "troubleshooting",
+      "locale": "en",
+      "anchors": [
+        "markers",
+        "images",
+        "browser",
+        "saving",
+        "help",
+        "video"
+      ],
+      "media": []
+    },
+    {
+      "id": "documents",
+      "locale": "fr",
+      "anchors": [
+        "formats",
+        "saving",
+        "opening",
+        "html",
+        "browser"
+      ],
+      "media": []
+    },
+    {
+      "id": "editing",
+      "locale": "fr",
+      "anchors": [
+        "live",
+        "split",
+        "raw",
+        "read",
+        "formatting",
+        "tabs",
+        "preferences"
+      ],
+      "media": [
+        "live-editor",
+        "split-editor",
+        "reading-editor"
+      ]
+    },
+    {
+      "id": "example",
+      "locale": "fr",
+      "anchors": [
+        "views",
+        "tabs",
+        "formatting",
+        "media",
+        "previews",
+        "saving",
+        "preferences",
+        "L1",
+        "L2"
+      ],
+      "media": []
+    },
+    {
+      "id": "installation",
+      "locale": "fr",
+      "anchors": [
+        "packages",
+        "updates",
+        "migration",
+        "web"
+      ],
+      "media": []
+    },
+    {
+      "id": "integration",
+      "locale": "fr",
+      "anchors": [
+        "build",
+        "open",
+        "save",
+        "limits",
+        "example",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17"
+      ],
+      "media": []
+    },
+    {
+      "id": "license",
+      "locale": "fr",
+      "anchors": [
+        "licenses"
+      ],
+      "media": []
+    },
+    {
+      "id": "media",
+      "locale": "fr",
+      "anchors": [
+        "images",
+        "paste",
+        "video",
+        "previews",
+        "L1",
+        "code-2-L1"
+      ],
+      "media": []
+    },
+    {
+      "id": "overview",
+      "locale": "fr",
+      "anchors": [
+        "getting-started",
+        "interface",
+        "help",
+        "accessibility"
+      ],
+      "media": [
+        "interface"
+      ]
+    },
+    {
+      "id": "shortcuts",
+      "locale": "fr",
+      "anchors": [
+        "editor",
+        "reader"
+      ],
+      "media": []
+    },
+    {
+      "id": "troubleshooting",
+      "locale": "fr",
+      "anchors": [
+        "markers",
+        "images",
+        "browser",
+        "saving",
+        "help",
+        "video"
+      ],
+      "media": []
+    },
+    {
+      "id": "integration-api",
+      "locale": "en",
+      "anchors": [
+        "transport",
+        "signature",
+        "parameters",
+        "messages",
+        "workflow",
+        "L1",
+        "L2"
+      ],
+      "media": []
+    },
+    {
+      "id": "integration-api",
+      "locale": "fr",
+      "anchors": [
+        "transport",
+        "signature",
+        "parameters",
+        "messages",
+        "workflow",
+        "L1",
+        "L2"
+      ],
+      "media": []
+    }
+  ]
+}

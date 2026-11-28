@@ -4,7 +4,9 @@ title: Embed CyMD in another application
 description: Connect an embedded editor to your host application.
 section: Developer reference
 order: 100
-revision: 3
+previous:
+next: integration-api
+revision: 5
 ---
 
 ## Build and install {#build}
@@ -27,7 +29,7 @@ CyMD sends **save** with **requestId**, **name** and **file**. Store the file, t
 The host may send **command** with **command: "save"** or **"save-as"**. CyMD may send **close-request** or **error** with a message.
 
 ```diagram
-{"type":"flow","title":"Save acknowledgement","nodes":[{"id":"editor","label":"CyMD: save + requestId","x":0,"y":20},{"id":"host","label":"Host stores the Blob","x":290,"y":20},{"id":"ack","label":"save-result: ok","x":580,"y":20}],"edges":[{"from":"editor","to":"host"},{"from":"host","to":"ack"}]}
+{"type":"flow","title":"Save acknowledgement","description":"The host stores the file before replying. Only a successful acknowledgement clears unsaved changes; an error or timeout keeps them.","nodes":[{"id":"editor","label":"CyMD: save + requestId","x":0,"y":20,"width":220},{"id":"host","label":"Host stores the Blob","x":300,"y":20,"width":220},{"id":"ack","label":"save-result: ok","x":300,"y":170,"width":220}],"edges":[{"from":"editor","to":"host","label":"file + requestId"},{"from":"host","to":"ack","label":"Stored"},{"from":"ack","to":"editor","label":"Same requestId"}]}
 ```
 
 ## Minimal host example {#example}

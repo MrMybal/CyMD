@@ -1,16 +1,36 @@
 ---
 id: example
 title: Example document
-description: Try short Markdown examples in an editable document.
-section: User guide
+description: Create, illustrate, save and reopen a note, then explore Markdown examples.
+section: Start here
 parent: overview
-order: 35
-revision: 3
+order: 8
+previous: overview
+next: editing
+revision: 6
 ---
 
-The original editable tutorial is preserved here as a reference. **Help → Sample document** opens an editable copy on desktop. Its Markdown source is also included in `DocData/examples/welcome.en.md` in this manual export. These examples describe CyMD syntax rather than this reader.
+Use this tutorial to make your first illustrated note. **Help → Sample document** opens an editable copy on desktop. Its Markdown source is also included in `DocData/examples/welcome.en.md` in this manual export. These examples describe CyMD syntax rather than this reader.
 
-CyMD is a **Markdown** notepad: write plain text and see it formatted *live*. Syntax stays hidden in Live, including while selecting text. Use Raw or Side by side to edit markup or table structure.
+CyMD is a **Markdown** notepad: write plain text and see it formatted *live*. Syntax stays hidden in Live, including while selecting text. Use Source or Side by side to edit markup or table structure.
+
+## Tutorial: share an illustrated note {#tutorial}
+
+**Goal:** create a small note whose image remains visible after reopening. **You need:** an open editor and one image file or a copied screenshot. On macOS, use Cmd for editing shortcuts.
+
+```steps
+{"items":[{"title":"Create a small checklist","body":"Open a new tab. Switch to **Source** with **Ctrl+3** and type the Markdown below.","result":"The source contains a heading, a paragraph and two tasks."},{"title":"Read and edit the result","body":"Switch to **Live** with **Ctrl+1** and click the first task checkbox.","result":"The title is formatted, Markdown markers are hidden and the task is checked."},{"title":"Add an image","body":"Paste a screenshot or drop an image file into the document.","result":"The image appears in the note.","troubleshooting":"If it is absent, check [image paths and browser limits](doc:troubleshooting#images)."},{"title":"Save and reopen","body":"Use **Save as** (**Ctrl+Shift+S**) to save `Trip-notes.cymd`. Close the saved tab and reopen that file with **Ctrl+O**.","result":"The text, checked task and image are still present. Share this .cymd file.","troubleshooting":"Keep the editor open if saving fails. See [saving help](doc:troubleshooting#saving)."}]}
+```
+
+| Line | Type this in Source |
+| --- | --- |
+| 1 | `# Trip notes` |
+| 2 | Leave a blank line |
+| 3 | `Bring these items:` |
+| 4 | `- [ ] Water bottle` |
+| 5 | `- [ ] Camera` |
+
+For a plain `.md` instead, share its media folder too. The sections below remain a reference for experimenting with the sample document.
 
 ## Four views {#views}
 
@@ -22,8 +42,8 @@ CyMD is a **Markdown** notepad: write plain text and see it formatted *live*. Sy
 ## Tabs {#tabs}
 
 Use Ctrl+T for a new tab, Ctrl+W to close it and Ctrl+Tab to switch tabs.
-Drag a tab to reorder it, move it to another CyMD window, or drag it out to create a new window.
-Files opened from your file manager appear in the existing window.
+Drag a tab to reorder it. On desktop, move it to another CyMD window or drag it out to create a new window.
+Files opened from the desktop file manager appear in the existing window.
 
 ## Formatting {#formatting}
 
@@ -79,4 +99,4 @@ Use **Save as** to switch formats. HTML export embeds media for a standalone doc
 ## Language and updates {#preferences}
 
 Choose **Français** or **English** in the toolbar, or in **View → Language** on desktop.
-**Help → Check for updates** checks stable GitHub releases in the installed Windows version.
+**Help → Check for updates** uses the local CyInstaller engine in Windows/Linux installations and complete portable copies. See [installation, verification and migration](doc:installation#updates).

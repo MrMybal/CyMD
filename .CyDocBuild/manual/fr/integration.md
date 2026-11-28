@@ -4,7 +4,9 @@ title: Intégrer CyMD dans une application
 description: Reliez un éditeur intégré à votre application hôte.
 section: Référence développeur
 order: 100
-sourceRevision: 3
+previous:
+next: integration-api
+sourceRevision: 5
 ---
 
 ## Construire et installer {#build}
@@ -28,6 +30,10 @@ Chaque message contient `protocol: "cymd.integration"`, `version: 1`, `session`,
 
 4. À l'enregistrement, CyMD envoie `save` avec `requestId`, `name` et `file`. L'hôte stocke le document, puis répond `save-result` avec le même `requestId` et `ok: true`. En cas d'échec : `ok: false, error: "message"`. Sans confirmation dans les 60 secondes, la sauvegarde échoue et les modifications restent non enregistrées.
 5. L'hôte peut envoyer `command` avec `command: "save"` ou `"save-as"`. CyMD peut envoyer `close-request` ou `error` avec `message`.
+
+```diagram
+{"type":"flow","title":"Confirmation d’enregistrement","description":"L’hôte stocke le fichier avant de répondre. Seule une confirmation réussie efface l’état modifié ; une erreur ou un délai dépassé le conserve.","nodes":[{"id":"editor","label":"CyMD: save + requestId","x":0,"y":20,"width":220},{"id":"host","label":"L’hôte stocke le Blob","x":300,"y":20,"width":220},{"id":"ack","label":"save-result: ok","x":300,"y":170,"width":220}],"edges":[{"from":"editor","to":"host","label":"file + requestId"},{"from":"host","to":"ack","label":"Stocké"},{"from":"ack","to":"editor","label":"Même requestId"}]}
+```
 
 ## Ressources et limites {#limits}
 

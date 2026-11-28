@@ -47,3 +47,11 @@ Thumbs.db
 /Documentation/
 /public/Documentation/
 /.CyDocBuild/internal/
+
+# Release signing material must remain outside the repository
+*.key
+*.pfx
+
+# Local validation history, excluded from release sources and user documentation
+/docs/cyinstaller-validation.md
+/docs/linux-validation.md

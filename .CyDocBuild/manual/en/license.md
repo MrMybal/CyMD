@@ -2,10 +2,12 @@
 id: license
 title: Licenses
 description: Understand the application license and third-party notices.
-section: Reference
-parent: installation
+section: Help and reference
+parent: troubleshooting
 order: 70
-revision: 3
+previous: troubleshooting
+next:
+revision: 5
 ---
 
 ## Licenses {#licenses}

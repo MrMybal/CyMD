@@ -38,8 +38,28 @@ test('help routes, legacy aliases and parent navigation resolve in both complete
     assert.equal(fr.parent, page.parent)
     assert.deepEqual(fr.headings.map(h => h.id).sort(), page.headings.map(h => h.id).sort())
     assert.notEqual(fr.text, page.text)
+    assert.equal(fr.previous, page.previous)
+    assert.equal(fr.next, page.next)
   }
   assert.ok(docs.pages('en').filter(page => page.parent).length >= 5)
+})
+
+test('CyDoc migration preserves established page, section, code-line and media addresses', async () => {
+  const { createDocumentation, hasAnchor } = await import('cydoc')
+  const docs = createDocumentation(data)
+  const previous = require('./fixtures/addresses.json')
+  assert.deepEqual(config.aliases, previous.aliases)
+  for (const entry of previous.pages) {
+    const result = docs.resolve(entry.id, entry.locale)
+    assert.ok(result && !result.fallback, entry.locale + '/' + entry.id)
+    for (const anchor of entry.anchors) assert.ok(hasAnchor(result.page, anchor), entry.id + '#' + anchor)
+    for (const media of entry.media) assert.ok(result.page.html.includes('data-cydoc-id="' + media + '"'))
+  }
+  for (const locale of ['en', 'fr']) {
+    for (const id of ['overview', 'editing', 'media']) assert.equal(docs.resolve(id, locale).page.kind, 'guide')
+    // Illustrated guides must remain discoverable when readers filter search to guides.
+    assert.ok(docs.search('image', locale, 20, {kind: 'guide'}).some(hit => hit.page.id === 'media'))
+  }
 })
 
 test('manual separates human content, public API and assistant notes', () => {
