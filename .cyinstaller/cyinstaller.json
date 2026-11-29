@@ -123,7 +123,7 @@
       "enabled": true,
       "package": "cymd",
       "maintainer": "Cyberalien <9800352+MrMybal@users.noreply.github.com>",
-      "depends": "libc6 (>= 2.35), libgtk-3-0 | libgtk-3-0t64, libnss3, libasound2 | libasound2t64, libgbm1, libxss1, libxtst6, libatk-bridge2.0-0 | libatk-bridge2.0-0t64",
+      "depends": "libc6 (>= 2.35), libgtk-3-0 | libgtk-3-0t64, libnss3, libasound2 | libasound2t64, libgbm1, libxss1, libxtst6, libatk-bridge2.0-0 | libatk-bridge2.0-0t64, libcurl4 | libcurl4t64, ca-certificates",
       "section": "editors"
     }
   }
