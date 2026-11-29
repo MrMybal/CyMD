@@ -22,6 +22,8 @@
 
 > **0.1.8:** Windows/Linux setup and complete portable ZIPs use CyInstaller in GitHub HTTPS/SHA-256 mode, without a cryptographic release signature. [Migration and recovery](docs/cyinstaller.md).
 
+The corrected 0.1.8 installers propose **CyMD** as the final folder name and let you choose another writable location. Existing installations stay where they are; their data and trust policy are preserved. See [installation locations and safe relocation](docs/cyinstaller.md#installation-location). Application binaries and version are unchanged.
+
 A Markdown editor and reader for project notes, illustrated guides and README files. CyMD combines a familiar notepad interface, live formatting and local documents on Windows, macOS, Linux and in the browser.
 
 > **IN DEVELOPMENT · 0.1.8**

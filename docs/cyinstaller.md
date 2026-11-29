@@ -52,8 +52,37 @@ macOS remains a source-build target; no 0.1.8 package was built locally.
 
 ## Migration and trust
 
+<a id="installation-location"></a>
+
+### Installation location and existing copies
+
+The corrected 0.1.8 packages reuse the validated application binaries. New Windows
+setups and Linux .run installers keep the original parent directories and propose
+`{programs}/CyMD` for user scope or `{programfiles}/CyMD` for machine scope.
+`install.allow_custom_dir` stays true: choose another empty directory when its
+permissions permit. Shortcuts and uninstall display names remain **CyMD**.
+The Debian package keeps its dpkg-owned `/opt/fr.cyberalien.cymd` location; use
+the .run installer when a custom Linux location is required.
+
+An existing `CyMD-CyInstaller` installation stays at its recorded absolute path.
+Changing the default neither moves it nor changes its receipt, trust or settings.
+Its own engine can continue servicing it. No automatic relocation is needed.
+The existing config/data paths, including internal cache/log paths, stay stable.
+
+To adopt the canonical folder deliberately: close CyMD and its updater; back up
+documents and settings outside both program directories and check that backup;
+note the current scope and trust policy; uninstall through that installation's
+own `_cyinstall/cyinstall` (or its registered uninstaller), retaining configuration
+and data; confirm the canonical target is available; then run the verified setup
+in the same scope and check settings/documents before discarding the backup.
+Do not select data-removal options, rename the installed folder, edit receipts or
+registry paths, or delete unidentified files from an occupied destination.
+Keep an installation with stronger signing trust on its supported trust path.
+
 Published 0.1.6 and earlier used legacy packages, not a public CyInstaller trust
-policy. The first migration is manual into a separate empty folder. Preserve
+policy. The first migration is manual into the normal available target. If that
+target is occupied, use the verified legacy uninstall procedure first, with an
+external backup; do not invent an installer suffix to bypass the check. Preserve
 Windows %APPDATA%/cymd and Linux XDG config, with external backups of settings and
 documents. Legacy Windows portable builds used that shared profile: transfer useful
 settings explicitly after closing both copies. Never silently move user data.
@@ -94,7 +123,9 @@ SHA256SUMS.txt. Les .deb GitHub vérifiés sont installés par APT local sans aj
 d’un dépôt éditeur. Aucun paquet macOS 0.1.8 n’a été compilé localement.
 
 La première migration des versions publiées est manuelle, vers un dossier vide
-distinct, avec sauvegarde externe des documents/réglages. Windows conserve
+normal, avec sauvegarde externe des documents/réglages. Si la cible est occupée,
+utilisez d’abord la procédure vérifiée de désinstallation ancienne ; n’ajoutez
+pas un suffixe d’installeur pour contourner ce contrôle. Windows conserve
 %APPDATA%/cymd et Linux ses chemins XDG. Les anciens portables Windows monofichiers
 utilisaient ce profil partagé : transférez explicitement les réglages utiles, sans
 écrasement aveugle. Aucun ancien désinstalleur ni déplacement de données n’est lancé.
@@ -109,3 +140,31 @@ conservés. Le retour arrière exige une version précédente réellement retenu
 La publication est locale, sans Actions. Les seuls workflows concernés sont
 temporairement désactivés, puis leur état initial est restauré. Les contrôles,
 outils privés et fixtures restent hors des livrables dans les dossiers ignorés.
+
+<a id="emplacement-installation"></a>
+
+### Emplacement d’installation et copies existantes
+
+Les paquets 0.1.8 corrigés réutilisent les binaires applicatifs validés. Les nouveaux
+setups Windows et installeurs Linux .run gardent les dossiers parents d’origine et
+proposent `{programs}/CyMD` en personnel ou `{programfiles}/CyMD` en machine.
+`install.allow_custom_dir` reste vrai : un autre dossier vide est possible selon
+ses permissions. Raccourcis et nom affiché à la désinstallation restent **CyMD**.
+Le .deb conserve son emplacement géré par dpkg `/opt/fr.cyberalien.cymd` ; utilisez
+le .run pour choisir un emplacement Linux personnalisé.
+
+Une installation existante dans `CyMD-CyInstaller` conserve son chemin absolu
+enregistré. Le changement du défaut ne la déplace pas et ne modifie ni reçu,
+confiance, réglages, ni chemins de données/cache/journaux. Son propre moteur reste
+utilisable. Aucun déplacement automatique n’est nécessaire.
+
+Pour adopter volontairement le dossier normal : fermez CyMD et son updater ;
+sauvegardez documents et réglages hors des deux dossiers du programme et vérifiez
+cette sauvegarde ; relevez le périmètre et la confiance ; désinstallez avec le
+propre `_cyinstall/cyinstall` de cette copie (ou son désinstalleur enregistré), en
+conservant configuration et données ; confirmez que la destination normale est
+disponible ; lancez le setup vérifié dans le même périmètre ; contrôlez documents
+et réglages avant d’abandonner la sauvegarde. N’activez pas les options de suppression
+des données, ne renommez pas le dossier installé, ne modifiez pas reçus ou registre
+et ne supprimez pas de fichiers non identifiés d’une cible occupée. Une installation
+avec une confiance de signature plus forte garde son parcours de confiance pris en charge.

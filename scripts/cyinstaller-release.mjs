@@ -8,6 +8,9 @@ const platform=process.platform==='win32'?'win-x64':process.platform==='linux'?'
 assert.ok(platform,'CyInstaller packaging requires Windows or Linux x64')
 assert.equal(process.arch,'x64')
 assert.deepEqual(manifest.signing,{mode:'github'},'This release uses GitHub HTTPS/SHA-256 without signing keys')
+assert.equal(manifest.app.name,pkg.productName,'Keep the real application display name')
+assert.equal(manifest.install.allow_custom_dir,true,'Keep the installation directory selectable')
+assert.deepEqual(manifest.install.default_dir,{user:'{programs}/{app.name}',machine:'{programfiles}/{app.name}'},'Keep the normal parents and the application name as the final folder')
 const cli=resolve(process.env.CYINSTALLER_CLI || '')
 const suffix=process.platform==='win32'?'.exe':''
 assert.ok(process.env.CYINSTALLER_CLI && existsSync(cli),'Set CYINSTALLER_CLI to the engine extracted from the verified archive in .cyinstaller/engine.json')

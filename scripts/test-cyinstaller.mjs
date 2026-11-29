@@ -13,7 +13,7 @@ const base = resolve(process.env.CYINSTALLER_TEST_RELEASE || 'release/0.1.8/win-
 const root = resolve('output/cyinstaller-acceptance-' + Date.now())
 mkdirSync(root, { recursive: true })
 const sandbox = join(root, 'sandbox'), feed = join(root, 'feed')
-const installDir = join(sandbox, 'LocalAppData/Programs/CyMD-CyInstaller')
+const installDir = join(sandbox, 'LocalAppData/Programs/CyMD')
 const env = { ...process.env, CYI_SANDBOX: sandbox, CYI_RELEASES_DIR: feed }
 const results = []
 function run(file, args, allowed=[0], extra={}) {
