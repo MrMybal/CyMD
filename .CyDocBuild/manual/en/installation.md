@@ -7,21 +7,21 @@ parent: overview
 order: 5
 previous: overview
 next: example
-revision: 6
+revision: 7
 ---
 
 ## Choose a package {#packages}
 
-CyMD 0.1.8 provides Windows x64 and Linux x64 packages. Download them from [GitHub Releases](https://github.com/MrMybal/CyMD/releases/tag/v0.1.8).
+CyMD 0.1.9 provides Windows x64 and Linux x64 packages. Download them from [GitHub Releases](https://github.com/MrMybal/CyMD/releases/tag/v0.1.9).
 
 | System | Install | Portable |
 | --- | --- | --- |
-| Windows x64 | `CyMD-0.1.8-win-x64-setup.exe` | `CyMD-0.1.8-win-x64-portable.zip` |
-| Linux x64 | `CyMD-0.1.8-linux-x64-setup.run` or `CyMD-0.1.8-linux-x64.deb` | `CyMD-0.1.8-linux-x64-portable.zip` |
+| Windows x64 | `CyMD-0.1.9-win-x64-setup.exe` | `CyMD-0.1.9-win-x64-portable.zip` |
+| Linux x64 | `CyMD-0.1.9-linux-x64-setup.run` or `CyMD-0.1.9-linux-x64.deb` | `CyMD-0.1.9-linux-x64-portable.zip` |
 
 Windows: run the setup, or extract the entire portable ZIP and start **CyMD.exe**. Linux: make the .run executable (`chmod +x CyMD-*-setup.run`) and run it, or install the downloaded .deb with your package manager. For the portable ZIP, extract it fully and start **cymd**. Keep the whole folder, including `_cyinstall/`. Linux requires the desktop libraries listed by the .deb; on systems restricting unprivileged user namespaces, an administrator may need to configure a scoped Electron/AppArmor policy. Do not disable the system sandbox globally.
 
-There is no locally built macOS package for 0.1.8. macOS remains a source-build target. Windows packages have no Authenticode signature. Android is not supported.
+There is no locally built macOS package for 0.1.9. macOS remains a source-build target. Windows packages have no Authenticode signature. Android is not supported.
 
 ## Updates {#updates}
 

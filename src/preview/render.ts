@@ -8,6 +8,9 @@ import hljs from 'highlight.js/lib/common'
 import DOMPurify from 'dompurify'
 import { kindFromPath } from '../doc/media'
 import { normalizeRel } from '../doc/paths'
+import { markdownAlerts } from './plugins/alerts'
+import { markdownFootnotes, type FootnoteEnvironment } from './plugins/footnotes'
+import { markdownMath } from './plugins/math'
 
 const md = new MarkdownIt({
   html: true,
@@ -27,6 +30,7 @@ const md = new MarkdownIt({
   },
 })
 md.linkify.set({ fuzzyLink: false })
+md.use(markdownMath).use(markdownAlerts).use(markdownFootnotes)
 
 const esc = (s: string) => md.utils.escapeHtml(s)
 
@@ -178,6 +182,71 @@ const PURIFY_CONFIG = {
 
 export function renderMarkdown(src: string): string {
   return DOMPurify.sanitize(md.render(src), PURIFY_CONFIG) as string
+}
+
+export interface LiveMarkdown {
+  blocks: Array<{ lines: [number, number]; html: string; variant: 'extension' | 'table' }>
+  references: Readonly<Record<string, number>>
+  anchors: ReadonlyMap<string, number>
+  notes: string
+}
+
+const emptyLiveMarkdown: LiveMarkdown = { blocks: [], references: {}, anchors: new Map(), notes: '' }
+export const liveFootnoteId = (index: number) => `fn-live-${index + 1}`
+
+export function renderLiveMarkdown(src: string): LiveMarkdown {
+  if (!src.includes('$$') && !src.includes('[^') && !src.includes('[!')) return emptyLiveMarkdown
+
+  const env: FootnoteEnvironment = { docId: 'live', footnoteRanges: [] }
+  const tokens = md.parse(src, env)
+  const blocks: LiveMarkdown['blocks'] = []
+  const anchors = new Map<string, number>()
+  const references = env.footnotes?.refs ?? {}
+  const hasReferences = Object.keys(references).length > 0
+  const render = (part: Token[]) => DOMPurify.sanitize(md.renderer.render(part, md.options, env), PURIFY_CONFIG) as string
+  const notesStart = tokens.findIndex((token) => token.type === 'footnote_block_open')
+  const contentEnd = notesStart < 0 ? tokens.length : notesStart
+
+  let line = 0
+  for (const token of tokens) {
+    line = token.map?.[0] ?? line
+    if (token.type === 'footnote_open') anchors.set(liveFootnoteId(Number(token.meta?.id)), -1)
+    for (const child of token.children ?? []) {
+      if (child.type !== 'footnote_ref') continue
+      const { id, subId } = child.meta ?? {}
+      anchors.set(`fnref-live-${Number(id) + 1}${subId ? `:${subId}` : ''}`, line)
+    }
+  }
+
+  for (let index = 0; index < contentEnd; index++) {
+    const token = tokens[index]
+    if (!token.map) continue
+    const table = token.type === 'table_open' && hasReferences
+    if (!table && token.type !== 'cy_alert_open' && token.type !== 'cy_math_display') continue
+
+    let end = index
+    if (token.nesting === 1) {
+      do { end++ } while (end < contentEnd && !(tokens[end].nesting === -1 && tokens[end].level === token.level))
+    }
+    blocks.push({ lines: token.map, html: render(tokens.slice(index, end + 1)), variant: table ? 'table' : 'extension' })
+    index = end
+  }
+
+  for (const lines of env.footnoteRanges ?? []) {
+    blocks.push({ lines, html: '', variant: 'extension' })
+  }
+  blocks.sort((a, b) => a.lines[0] - b.lines[0] || b.lines[1] - a.lines[1])
+  let coveredThrough = -1
+  return {
+    blocks: blocks.filter(({ lines: [start, end] }) => {
+      if (start < coveredThrough || end <= start) return false
+      coveredThrough = end
+      return true
+    }),
+    references,
+    anchors,
+    notes: notesStart < 0 ? '' : render(tokens.slice(notesStart)),
+  }
 }
 
 /**

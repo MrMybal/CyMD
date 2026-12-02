@@ -23,7 +23,7 @@ import { formatKeymap } from './commands'
 import { linkClicks, livePreview } from './livePreview'
 import { pasteAndDrop, type PasteDeps } from './paste'
 import { selectionToolbar } from './selectionToolbar'
-import { Spoiler } from './syntax'
+import { InlineMath, Spoiler } from './syntax'
 import type { LiveContext } from './widgets'
 import { getLanguage, tr } from '../i18n'
 
@@ -156,7 +156,7 @@ export class Editor {
       EditorView.lineWrapping,
       indentUnit.of('    '),
       EditorState.tabSize.of(4),
-      markdown({ extensions: [GFM, Spoiler], codeLanguages: languages, addKeymap: false }),
+      markdown({ extensions: [GFM, Spoiler, InlineMath], codeLanguages: languages, addKeymap: false }),
       syntaxHighlighting(highlight),
       search({ top: true }),
       highlightSelectionMatches(),

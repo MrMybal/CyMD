@@ -12,21 +12,21 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>AGPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="release-notes.md#english"><strong>0.1.8</strong></a><br><strong>IN DEVELOPMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyMD/releases/tag/v0.1.8"><strong>Download</strong></a><br><sub>Windows · macOS · Linux</sub></p>
+      <p><sub>Version</sub><br><a href="release-notes.md#english"><strong>0.1.9</strong></a><br><strong>IN DEVELOPMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyMD/releases/tag/v0.1.9"><strong>Download</strong></a><br><sub>Windows · macOS · Linux</sub></p>
     </td>
   </tr>
 </table>
 
 <h1 align="center">CyMD</h1>
 
-> **0.1.8:** Windows/Linux setup and complete portable ZIPs use CyInstaller in GitHub HTTPS/SHA-256 mode, without a cryptographic release signature. [Migration and recovery](docs/cyinstaller.md).
+> **0.1.9** adds offline diagrams, formulas, maps and ASCII STL models, plus GitHub callouts and linked footnotes.
 
-The corrected 0.1.8 installers propose **CyMD** as the final folder name and let you choose another writable location. Existing installations stay where they are; their data and trust policy are preserved. See [installation locations and safe relocation](docs/cyinstaller.md#installation-location). Application binaries and version are unchanged.
+[Download the Markdown examples](exemples-plugins-cymd.md).
 
 A Markdown editor and reader for project notes, illustrated guides and README files. CyMD combines a familiar notepad interface, live formatting and local documents on Windows, macOS, Linux and in the browser.
 
-> **IN DEVELOPMENT · 0.1.8**
+> **IN DEVELOPMENT · 0.1.9**
 >
 > Development version with CyInstaller updates, complete portable archives and an offline bilingual manual. Keep backups of important files. Read the [version notes and documented limitations](release-notes.md#english).
 
@@ -100,6 +100,8 @@ or extracted next to the `.md` file.
 - Optional **line numbers** (`#` button or View menu).
 - **Four views**: *Live* (default; live formatting without showing Markdown markers),
   *Side by side* (source and preview, synchronized scrolling), *Source* (text only) and *Read*.
+- **Local Markdown renderers** display Mermaid and PlantUML diagrams, Graphviz graphs,
+  GeoJSON and TopoJSON maps, ASCII STL models, LaTeX formulas, callouts and footnotes.
 - **Copy and paste**: pasted images (such as screenshots) are added to the document; HTML from
   a webpage or Word is converted to Markdown; pasting a URL over a selection creates a link;
   `Ctrl+Shift+V` pastes plain text.
@@ -155,7 +157,7 @@ Existing manual and contextual help addresses remain valid.
 
 ## Installation
 
-Node.js is not needed to use the downloaded application. Choose a package from [release 0.1.8](https://github.com/MrMybal/CyMD/releases/tag/v0.1.8).
+Node.js is not needed to use the downloaded application. Choose a package from [release 0.1.9](https://github.com/MrMybal/CyMD/releases/tag/v0.1.9).
 
 <a id="formats-distribués"></a>
 
@@ -163,12 +165,12 @@ Node.js is not needed to use the downloaded application. Choose a package from [
 
 | System | Without installation | Installer | Architecture |
 | --- | --- | --- | --- |
-| Windows x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-win-x64-portable.zip) | [Setup .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-win-x64-setup.exe) | x64 |
-| macOS | Source build only for 0.1.8 | No package built locally | — |
-| Linux x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64-portable.zip) | [.run](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64-setup.run) · [.deb](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64.deb) | x64 |
+| Windows x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-win-x64-portable.zip) | [Setup .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-win-x64-setup.exe) | x64 |
+| macOS | Source build only for 0.1.9 | No package built locally | — |
+| Linux x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-linux-x64-portable.zip) | [.run](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-linux-x64-setup.run) · [.deb](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-linux-x64.deb) | x64 |
 
 
-Windows packages have no Authenticode signature. No macOS package was built locally for 0.1.8. There is no native Android build. The `.cymd` document icon is registered by Windows installers and macOS bundles; Linux uses a generic document icon and Windows portable builds do not register file associations.
+Windows packages have no Authenticode signature. No macOS package was built locally for 0.1.9. There is no native Android build. The `.cymd` document icon is registered by Windows installers and macOS bundles; Linux uses a generic document icon and Windows portable builds do not register file associations.
 
 <a id="mises-à-jour"></a>
 
@@ -318,6 +320,7 @@ Some packages listed as development dependencies are bundled into the running ed
 | [DOMPurify](https://github.com/cure53/DOMPurify) | [Apache-2.0 OR MPL-2.0](https://github.com/cure53/DOMPurify/blob/main/LICENSE) | HTML sanitization; runtime. Alternative MPL-2.0 terms: [LICENSE-MPL](https://github.com/cure53/DOMPurify/blob/main/LICENSE-MPL). |
 | [fflate](https://github.com/101arrowz/fflate) | [MIT](https://github.com/101arrowz/fflate/blob/master/LICENSE) | Document ZIP archives at runtime; plugin/manual ZIP generation during builds. |
 | [highlight.js](https://github.com/highlightjs/highlight.js) | [BSD-3-Clause](https://github.com/highlightjs/highlight.js/blob/main/LICENSE) | Code highlighting in rendered documents. |
+| [Three.js](https://threejs.org/) | [MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE) | ASCII STL rendering in CyMD. |
 | [Lucide / Feather](https://github.com/lucide-icons/lucide) | [ISC + MIT](https://github.com/lucide-icons/lucide/blob/main/LICENSE) | Toolbar icons; inherited Feather icons retain MIT notices. |
 | [Turndown](https://github.com/mixmark-io/turndown) | [MIT](https://github.com/mixmark-io/turndown/blob/master/LICENSE) | Converts pasted HTML to Markdown; runtime. |
 | [turndown-plugin-gfm](https://github.com/domchristie/turndown-plugin-gfm) | [MIT](https://github.com/domchristie/turndown-plugin-gfm/blob/master/LICENSE) | Tables, tasks and strikethrough in pasted HTML; runtime. |
@@ -330,7 +333,7 @@ Some packages listed as development dependencies are bundled into the running ed
 | [@types/turndown](https://github.com/DefinitelyTyped/DefinitelyTyped) | [MIT](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/LICENSE) | Development-only type definitions. |
 | [Vite](https://github.com/vitejs/vite) | [MIT + component notices](https://github.com/vitejs/vite/blob/main/packages/vite/LICENSE.md) | Development server and production bundling; not required to run installed packages. |
 
-This table indexes the main components; it does not replace their full notices or enumerate every transitive dependency. Retain the license texts distributed with Electron, its Chromium/Node.js components, CyDoc and the other bundled packages. The lockfile records the resolved dependency tree. CyDoc uses only its image module here; Three.js and the mesh viewer are not included.
+This table indexes the main components alongside their full license notices. Retain the license texts distributed with Electron, its Chromium/Node.js components, CyDoc and the other bundled packages. The lockfile records the resolved dependency tree. The standalone CyDoc manual uses its image module.
 
 ## References and links
 

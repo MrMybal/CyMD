@@ -5,6 +5,7 @@ import { EditorView, WidgetType } from '@codemirror/view'
 import type { MediaKind } from '../doc/media'
 import { parseAltSize } from '../preview/render'
 import { brokenMedia } from '../preview/hydrate'
+import { followLiveFootnote } from './markdownPreview'
 
 export interface LiveContext {
   /** Résout une source de média (chemin relatif, URL…) en URL affichable. */
@@ -14,7 +15,7 @@ export interface LiveContext {
   renderEmbed(host: HTMLElement, url: string, onLayout: () => void): void
   hasPreview(url: string): boolean
   renderBlock(source: string): string
-  hydrateBlock(el: HTMLElement, onLayout: () => void): void
+  hydrateBlock(el: HTMLElement, onLayout: () => void, followAnchor?: (id: string) => boolean): void
   openLink(href: string): void
 }
 
@@ -213,26 +214,27 @@ export class FenceWidget extends WidgetType {
   }
 }
 
-/** Bloc rendu sélectionnable ; sa syntaxe reste réservée aux modes source. */
-export class RenderedBlockWidget extends WidgetType {
+/** Contenu rendu sélectionnable, modifiable dans les vues source. */
+export class RenderedMarkdownWidget extends WidgetType {
   constructor(
-    readonly source: string,
-    readonly variant: 'table' | 'html',
+    readonly html: string,
+    readonly variant: 'table' | 'html' | 'fence' | 'extension' | 'inline',
     readonly ctx: LiveContext,
     readonly gen: number,
   ) {
     super()
   }
 
-  eq(o: RenderedBlockWidget) {
-    return o.source === this.source && o.gen === this.gen
+  eq(o: RenderedMarkdownWidget) {
+    return o.html === this.html && o.variant === this.variant && o.gen === this.gen
   }
 
   toDOM(view: EditorView) {
-    const el = document.createElement('div')
-    el.className = `cm-lp-block cm-lp-${this.variant} markdown-body`
-    el.innerHTML = this.ctx.renderBlock(this.source)
-    this.ctx.hydrateBlock(el, () => view.requestMeasure())
+    const inline = this.variant === 'inline'
+    const el = document.createElement(inline ? 'span' : 'div')
+    el.className = inline ? 'cm-lp-inline-rendered' : `cm-lp-block cm-lp-${this.variant} markdown-body`
+    el.innerHTML = this.html
+    this.ctx.hydrateBlock(el, () => view.requestMeasure(), (id) => followLiveFootnote(view, id))
     return el
   }
 
@@ -241,6 +243,6 @@ export class RenderedBlockWidget extends WidgetType {
   }
 
   get estimatedHeight() {
-    return 120
+    return this.variant === 'inline' ? -1 : 120
   }
 }

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.9] - 2026-12-03
+<!-- cyinstaller: severity=recommended -->
+
+### Added / Ajouts
+
+- Local rendering of Mermaid and PlantUML diagrams, Graphviz graphs, GeoJSON and TopoJSON maps, and interactive ASCII STL models.
+- Rendu local des diagrammes Mermaid et PlantUML, des graphes Graphviz, des cartes GeoJSON et TopoJSON, et des modèles STL ASCII interactifs.
+- LaTeX formulas, GitHub callouts and linked footnotes in the rendered views and standalone HTML export.
+- Formules LaTeX, encadrés GitHub et notes de bas de page avec liens dans les vues de rendu et l’export HTML autonome.
+- A self-contained Markdown document with an example of each rendering extension. HTML exports include a fixed view of each 3D model.
+- Un fichier Markdown autonome réunit un exemple de chaque extension de rendu. L’export HTML intègre une vue fixe de chaque modèle 3D.
+
+### Packaging / Paquetage
+
+- Windows and Linux x64 packages use the verified CyInstaller 0.1.1 engine archives.
+- Les paquets Windows et Linux x64 utilisent les archives vérifiées du moteur CyInstaller 0.1.1.
+
 ## [0.1.8] - 2026-11-28
 <!-- cyinstaller: severity=recommended -->
 

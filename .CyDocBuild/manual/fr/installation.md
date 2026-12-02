@@ -7,21 +7,21 @@ parent: overview
 order: 5
 previous: overview
 next: example
-sourceRevision: 6
+sourceRevision: 7
 ---
 
 ## Choisir un paquet {#packages}
 
-CyMD 0.1.8 propose des paquets Windows x64 et Linux x64. Téléchargez-les dans les [releases GitHub](https://github.com/MrMybal/CyMD/releases/tag/v0.1.8).
+CyMD 0.1.9 propose des paquets Windows x64 et Linux x64. Téléchargez-les dans les [releases GitHub](https://github.com/MrMybal/CyMD/releases/tag/v0.1.9).
 
 | Système | Installation | Portable |
 | --- | --- | --- |
-| Windows x64 | `CyMD-0.1.8-win-x64-setup.exe` | `CyMD-0.1.8-win-x64-portable.zip` |
-| Linux x64 | `CyMD-0.1.8-linux-x64-setup.run` ou `CyMD-0.1.8-linux-x64.deb` | `CyMD-0.1.8-linux-x64-portable.zip` |
+| Windows x64 | `CyMD-0.1.9-win-x64-setup.exe` | `CyMD-0.1.9-win-x64-portable.zip` |
+| Linux x64 | `CyMD-0.1.9-linux-x64-setup.run` ou `CyMD-0.1.9-linux-x64.deb` | `CyMD-0.1.9-linux-x64-portable.zip` |
 
 Windows : lancez le setup, ou extrayez tout le ZIP portable et démarrez **CyMD.exe**. Linux : rendez le .run exécutable (`chmod +x CyMD-*-setup.run`) puis lancez-le, ou installez le .deb téléchargé avec le gestionnaire de paquets. Pour le ZIP portable, extrayez-le entièrement et lancez **cymd**. Conservez tout le dossier, dont `_cyinstall/`. Linux nécessite les bibliothèques de bureau indiquées par le .deb ; si les espaces de noms utilisateur sont restreints, un administrateur peut devoir configurer une règle Electron/AppArmor ciblée. Ne désactivez pas globalement le sandbox du système.
 
-Aucun paquet macOS 0.1.8 n’a été compilé localement. macOS reste une cible de compilation depuis les sources. Les paquets Windows n’ont pas de signature Authenticode. Android n’est pas pris en charge.
+Aucun paquet macOS 0.1.9 n’a été compilé localement. macOS reste une cible de compilation depuis les sources. Les paquets Windows n’ont pas de signature Authenticode. Android n’est pas pris en charge.
 
 ## Mises à jour {#updates}
 

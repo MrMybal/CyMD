@@ -149,7 +149,7 @@ export class App {
         renderEmbed: (host, url, onLayout) => renderEmbed(host, url, this.embedDeps(onLayout)),
         hasPreview: (url) => this.previews.has(url),
         renderBlock: (src) => this.renderBlock(src),
-        hydrateBlock: (el, onLayout) => hydrate(el, this.hydrateDeps(onLayout)),
+        hydrateBlock: (el, onLayout, followAnchor) => hydrate(el, { ...this.hydrateDeps(onLayout), followAnchor }),
         openLink: (href) => this.openLink(href),
       },
       paste: {
@@ -749,7 +749,7 @@ export class App {
     const pane = this.els.previewPane
     const scroll = pane.scrollTop
     this.els.preview.innerHTML = renderMarkdown(this.editor.text)
-    hydrate(this.els.preview, this.hydrateDeps())
+    void hydrate(this.els.preview, this.hydrateDeps())
     pane.scrollTop = scroll
   }
 
@@ -1198,7 +1198,7 @@ export class App {
       box.innerHTML = renderMarkdown(text)
       const urls = Array.from(box.querySelectorAll<HTMLElement>('.cy-embed[data-url]'), (e) => e.dataset.url!)
       await Promise.all(urls.map((u) => this.previews.get(u).catch(() => null)))
-      hydrate(box, { ...this.hydrateDeps(), suppress: undefined, toggleTask: undefined })
+      await hydrate(box, { ...this.hydrateDeps(), suppress: undefined, toggleTask: undefined, static: true })
       await new Promise((r) => setTimeout(r, 50))
       box.querySelectorAll('.cy-embed-actions, .cy-embed-play, .cy-embed-empty').forEach((e) => e.remove())
       for (const el of box.querySelectorAll<HTMLElement>('[src]')) {

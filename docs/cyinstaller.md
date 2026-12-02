@@ -1,10 +1,10 @@
-# CyInstaller integration — CyMD 0.1.8
+# CyInstaller integration — CyMD
 
 ## English
 
 CyMD keeps the permanent identity `fr.cyberalien.cymd` and distribution repository
 `MrMybal/CyMD` (public). Windows/Linux installed and portable builds use the
-matching native CyInstaller 0.1.0 engine published on 2026-11-28. Its tag and archive
+matching native CyInstaller 0.1.1 engine. Its tag and archive
 SHA-256 pins are in `.cyinstaller/engine.json`. Verify a downloaded archive against
 that independently reviewed pin before extracting/running it. The engine repository
 is private; publisher download credentials are build-only and never enter a payload.
@@ -37,7 +37,7 @@ npm run dist:linux     # Linux host or existing WSL
 
 Set `CYINSTALLER_CLI` to the verified native engine with its matching UI beside it,
 then run `npm run release:cyinstaller` on each native target. Output defaults to
-`release/0.1.8/win-x64` or `release/0.1.8/linux-x64`. The full payload is required;
+`release/<version>/win-x64` or `release/<version>/linux-x64`. The full payload is required;
 do not manufacture _cyinstall state. `scripts/merge-release.mjs` merges the platform
 assets and update.json into a new publish directory and regenerates SHA256SUMS.txt.
 After adding the source/plugin/manual archives, regenerate the complete checksums.
@@ -48,7 +48,7 @@ The Linux .run and .deb use the same app adapter. The .deb records dpkg ownershi
 and uses APT to install its verified GitHub .deb update, without a publisher APT
 repository. Windows and Linux have complete portable archives; old single-file
 Windows portable executables and AppImage are no longer the release format.
-macOS remains a source-build target; no 0.1.8 package was built locally.
+macOS remains a source-build target.
 
 ## Migration and trust
 
@@ -56,8 +56,7 @@ macOS remains a source-build target; no 0.1.8 package was built locally.
 
 ### Installation location and existing copies
 
-The corrected 0.1.8 packages reuse the validated application binaries. New Windows
-setups and Linux .run installers keep the original parent directories and propose
+Windows setups and Linux .run installers use the standard parent directories and propose
 `{programs}/CyMD` for user scope or `{programfiles}/CyMD` for machine scope.
 `install.allow_custom_dir` stays true: choose another empty directory when its
 permissions permit. Shortcuts and uninstall display names remain **CyMD**.
@@ -93,17 +92,17 @@ not weaken those checks. Use a separate verified new installation and preserve
 external settings/documents. Do not overwrite its trust metadata or run an old
 uninstaller automatically. A rollback needs an actual retained previous version.
 
-All production builds and acceptance tests for this publication run locally.
-Before pushing/tagging/publishing, record the two workflow states, disable only
-those affected workflows, use [skip ci] where supported, then restore their exact
-initial states after release verification. No signing workflow is involved.
+Build and test the desktop packages on native platforms. For a local publication,
+record the Desktop packages workflow state before pushing the tag. Disable it
+for the tag push if active, then restore its original state. The published release
+can trigger the Pages workflow for the corresponding web editor and manual.
 Keep private tools, acceptance fixtures and scan reports in ignored output folders.
 
 ## Français
 
 CyMD conserve `fr.cyberalien.cymd`, son dépôt de distribution public `MrMybal/CyMD`
 et ses chemins de réglages installés. Les installations et copies portables
-Windows/Linux utilisent le moteur natif CyInstaller 0.1.0 publié le 28 novembre 2026,
+Windows/Linux utilisent le moteur natif CyInstaller 0.1.1,
 avec les empreintes figées dans `.cyinstaller/engine.json`. Vérifiez le SHA-256 de
 l’archive avant exécution. Le dépôt du moteur est privé ; les identifiants de
 téléchargement de l’éditeur restent réservés à la compilation, hors des livrables.
@@ -120,7 +119,7 @@ CYINSTALLER_CLI vers son moteur vérifié et lancez release:cyinstaller. Fusionn
 sorties avec scripts/merge-release.mjs. Publiez les setups .exe/.run/.deb, ZIP
 portables complets, payloads installés/portables, moteurs, manifeste, update.json et
 SHA256SUMS.txt. Les .deb GitHub vérifiés sont installés par APT local sans ajout
-d’un dépôt éditeur. Aucun paquet macOS 0.1.8 n’a été compilé localement.
+d’un dépôt éditeur. macOS reste une cible de compilation depuis les sources.
 
 La première migration des versions publiées est manuelle, vers un dossier vide
 normal, avec sauvegarde externe des documents/réglages. Si la cible est occupée,
@@ -137,17 +136,17 @@ ne remplacez pas ses métadonnées de confiance. Fermeture normale, annulation d
 l’enregistrement, relance --cy-updated-from, startup/confirm et retour arrière sont
 conservés. Le retour arrière exige une version précédente réellement retenue.
 
-La publication est locale, sans Actions. Les seuls workflows concernés sont
-temporairement désactivés, puis leur état initial est restauré. Les contrôles,
-outils privés et fixtures restent hors des livrables dans les dossiers ignorés.
+Compilez et testez les paquets de bureau sur leurs plateformes natives. Pour une
+publication locale, notez l’état du workflow Desktop packages. Désactivez-le le
+temps de pousser le tag s’il est actif, puis restaurez son état initial. La
+publication de la release peut déclencher le déploiement Pages de l’éditeur web
+et du manuel. Les outils privés et les fichiers de test restent hors des livrables.
 
 <a id="emplacement-installation"></a>
 
 ### Emplacement d’installation et copies existantes
 
-Les paquets 0.1.8 corrigés réutilisent les binaires applicatifs validés. Les nouveaux
-setups Windows et installeurs Linux .run gardent les dossiers parents d’origine et
-proposent `{programs}/CyMD` en personnel ou `{programfiles}/CyMD` en machine.
+Les setups Windows et installeurs Linux .run utilisent les dossiers parents habituels et proposent `{programs}/CyMD` en personnel ou `{programfiles}/CyMD` en machine.
 `install.allow_custom_dir` reste vrai : un autre dossier vide est possible selon
 ses permissions. Raccourcis et nom affiché à la désinstallation restent **CyMD**.
 Le .deb conserve son emplacement géré par dpkg `/opt/fr.cyberalien.cymd` ; utilisez

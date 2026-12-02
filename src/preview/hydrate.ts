@@ -3,10 +3,13 @@ import { tr } from '../i18n'
 // de liens, cases à cocher cliquables, liens.
 
 import { renderEmbed, type EmbedDeps } from '../embeds/embedCard'
+import { hydrateFences } from './fences'
 
 export interface HydrateDeps extends EmbedDeps {
   openLink(href: string): void
   toggleTask?(line: number): void
+  followAnchor?(id: string): boolean
+  static?: boolean
 }
 
 export function brokenMedia(src: string): HTMLElement {
@@ -17,7 +20,7 @@ export function brokenMedia(src: string): HTMLElement {
   return span
 }
 
-export function hydrate(root: HTMLElement, deps: HydrateDeps): void {
+export function hydrate(root: HTMLElement, deps: HydrateDeps): Promise<void> {
   for (const node of root.querySelectorAll<HTMLElement>('img[src], video[src], audio[src], source[src], video[poster]')) {
     for (const attr of ['src', 'poster'] as const) {
       const raw = node.getAttribute(attr)
@@ -67,10 +70,14 @@ export function hydrate(root: HTMLElement, deps: HydrateDeps): void {
       e.preventDefault()
       const href = a.getAttribute('href')!
       if (href.startsWith('#')) {
-        const target = root.ownerDocument.getElementById(decodeURIComponent(href.slice(1)))
+        const id = decodeURIComponent(href.slice(1))
+        if (deps.followAnchor?.(id)) return
+        const target = root.ownerDocument.getElementById(id)
         target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       } else deps.openLink(href)
     })
     if (!a.title) a.title = a.getAttribute('href')!
   }
+
+  return hydrateFences(root, !deps.static, deps.onLayout)
 }

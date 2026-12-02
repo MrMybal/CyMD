@@ -2,6 +2,7 @@
 
 import type { MarkdownConfig } from '@lezer/markdown'
 import { tags } from '@lezer/highlight'
+import { readInlineMath } from '../preview/plugins/math'
 
 const SpoilerDelim = { resolve: 'Spoiler', mark: 'SpoilerMark' }
 
@@ -25,4 +26,17 @@ export const Spoiler: MarkdownConfig = {
       after: 'Emphasis',
     },
   ],
+}
+
+export const InlineMath: MarkdownConfig = {
+  defineNodes: [{ name: 'InlineMath', style: tags.monospace }],
+  parseInline: [{
+    name: 'InlineMath',
+    before: 'Escape',
+    parse(cx, next, pos) {
+      if (next !== 36) return -1
+      const math = readInlineMath(cx.text, pos - cx.offset)
+      return math ? cx.addElement(cx.elt('InlineMath', pos, cx.offset + math.to)) : -1
+    },
+  }],
 }

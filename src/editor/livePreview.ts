@@ -7,6 +7,10 @@ import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate
 import { syntaxTree } from '@codemirror/language'
 import type { SyntaxNode } from '@lezer/common'
 import { kindFromPath } from '../doc/media'
+import { hasFencePlugin } from '../preview/fences'
+import { liveFootnoteId } from '../preview/render'
+import { mathMarkup, readInlineMath } from '../preview/plugins/math'
+import { liveMarkdown } from './markdownPreview'
 import {
   BulletWidget,
   CheckboxWidget,
@@ -14,7 +18,7 @@ import {
   FenceWidget,
   HrWidget,
   MediaWidget,
-  RenderedBlockWidget,
+  RenderedMarkdownWidget,
   type LiveContext,
 } from './widgets'
 
@@ -125,11 +129,28 @@ function build(state: EditorState, ctx: LiveContext): DecorationSet {
   }
 
   const win = state.field(windowField)
+  const markup = liveMarkdown(doc)
+  const rendered = markup.blocks.map(({ lines, html, variant }) => ({
+    from: doc.line(lines[0] + 1).from,
+    to: doc.line(lines[1]).to,
+    html,
+    variant,
+  })).filter((block) => block.to >= win.from && block.from <= win.to)
+  for (const block of rendered) {
+    const widget = block.html ? new RenderedMarkdownWidget(block.html, block.variant, ctx, gen) : undefined
+    out.push(Decoration.replace({ widget, block: true }).range(block.from, block.to))
+  }
+  if (markup.notes) addBelow(doc.length, new RenderedMarkdownWidget(markup.notes, 'extension', ctx, gen))
+
+  let blockIndex = 0
   syntaxTree(state).iterate({
     from: win.from,
     to: win.to,
     enter: (ref) => {
       const { name, from, to } = ref
+      while (blockIndex < rendered.length && rendered[blockIndex].to < from) blockIndex++
+      const block = rendered[blockIndex]
+      if (block && block.from <= from && to <= block.to) return false
       const node = ref.node
       switch (name) {
         case 'ATXHeading1':
@@ -174,6 +195,15 @@ function build(state: EditorState, ctx: LiveContext): DecorationSet {
           return false
         }
 
+        case 'InlineMath': {
+          const math = readInlineMath(doc.sliceString(from, to), 0)
+          if (math) {
+            const widget = new RenderedMarkdownWidget(mathMarkup(math.source, false), 'inline', ctx, gen)
+            out.push(Decoration.replace({ widget }).range(from, to))
+          }
+          return false
+        }
+
         case 'Escape':
           hide(from, from + 1)
           break
@@ -205,6 +235,13 @@ function build(state: EditorState, ctx: LiveContext): DecorationSet {
         }
 
         case 'Link': {
+          const cite = /^\[\^([^\] \n]+)\]$/.exec(doc.sliceString(from, to))
+          const note = cite ? markup.references[`:${cite[1]}`] : -1
+          if (note >= 0) {
+            const html = `<sup class="footnote-ref"><a href="#${liveFootnoteId(note)}">[${note + 1}]</a></sup>`
+            out.push(Decoration.replace({ widget: new RenderedMarkdownWidget(html, 'inline', ctx, gen) }).range(from, to))
+            return false
+          }
           const url = node.getChild('URL')
           const marks = node.getChildren('LinkMark')
           const close = marks.find((m) => doc.sliceString(m.from, m.to) === ']')
@@ -281,20 +318,29 @@ function build(state: EditorState, ctx: LiveContext): DecorationSet {
         case 'CodeBlock': {
           const first = doc.lineAt(from)
           const last = doc.lineAt(to)
-          for (let n = first.number; n <= last.number; n++) {
-            let cls = 'cm-lp-codeblock'
-            if (n === first.number) cls += ' cm-lp-codeblock-first'
-            if (n === last.number) cls += ' cm-lp-codeblock-last'
-            lineDeco(n, cls)
-          }
           if (name === 'FencedCode') {
             const marks = node.getChildren('CodeMark')
             const info = node.getChild('CodeInfo')
             const lang = info ? doc.sliceString(info.from, info.to) : ''
             const closing = marks.length > 1 && doc.lineAt(marks[marks.length - 1].from).number !== first.number ? marks[marks.length - 1] : null
+            if (closing && hasFencePlugin(lang)) {
+              // CodeText exclut les marques des citations et les retraits des listes.
+              const code = node.getChildren('CodeText').map((part) => doc.sliceString(part.from, part.to)).join('')
+              const opener = doc.sliceString(from, first.to)
+              const marker = doc.sliceString(from, marks[0].to)
+              const src = `${opener}\n${code}\n${marker}`
+              out.push(Decoration.replace({ widget: new RenderedMarkdownWidget(ctx.renderBlock(src), 'fence', ctx, gen), block: true }).range(first.from, last.to))
+              return false
+            }
             const code = first.number < last.number ? doc.sliceString(first.to + 1, closing ? last.from - 1 : to) : ''
             if (marks.length) out.push(Decoration.replace({ widget: new FenceWidget(lang, code) }).range(marks[0].from, first.to))
             if (closing) hide(closing.from, last.to)
+          }
+          for (let n = first.number; n <= last.number; n++) {
+            let cls = 'cm-lp-codeblock'
+            if (n === first.number) cls += ' cm-lp-codeblock-first'
+            if (n === last.number) cls += ' cm-lp-codeblock-last'
+            lineDeco(n, cls)
           }
           return false
         }
@@ -307,7 +353,7 @@ function build(state: EditorState, ctx: LiveContext): DecorationSet {
           const first = doc.lineAt(from)
           const last = doc.lineAt(to)
           const src = doc.sliceString(first.from, last.to)
-          out.push(Decoration.replace({ widget: new RenderedBlockWidget(src, 'table', ctx, gen), block: true }).range(first.from, last.to))
+          out.push(Decoration.replace({ widget: new RenderedMarkdownWidget(ctx.renderBlock(src), 'table', ctx, gen), block: true }).range(first.from, last.to))
           return false
         }
 
@@ -315,8 +361,9 @@ function build(state: EditorState, ctx: LiveContext): DecorationSet {
           const first = doc.lineAt(from)
           const last = doc.lineAt(to)
           const src = doc.sliceString(first.from, last.to)
-          if (ctx.renderBlock(src).trim()) {
-            out.push(Decoration.replace({ widget: new RenderedBlockWidget(src, 'html', ctx, gen), block: true }).range(first.from, last.to))
+          const html = ctx.renderBlock(src)
+          if (html.trim()) {
+            out.push(Decoration.replace({ widget: new RenderedMarkdownWidget(html, 'html', ctx, gen), block: true }).range(first.from, last.to))
           }
           return false
         }

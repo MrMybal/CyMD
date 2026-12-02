@@ -12,21 +12,21 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>AGPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="release-notes.md#changements"><strong>0.1.8</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyMD/releases/tag/v0.1.8"><strong>Télécharger</strong></a><br><sub>Windows · macOS · Linux</sub></p>
+      <p><sub>Version</sub><br><a href="release-notes.md#changements"><strong>0.1.9</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyMD/releases/tag/v0.1.9"><strong>Télécharger</strong></a><br><sub>Windows · macOS · Linux</sub></p>
     </td>
   </tr>
 </table>
 
 <h1 align="center">CyMD</h1>
 
-> **0.1.8 :** les setups Windows/Linux et ZIP portables complets utilisent CyInstaller en mode GitHub HTTPS/SHA-256, sans signature cryptographique de release. [Migration et récupération](docs/cyinstaller.md).
+> **0.1.9** ajoute le rendu hors ligne des diagrammes, formules, cartes et modèles STL ASCII, ainsi que les encadrés GitHub et les notes de bas de page avec liens.
 
-Les installeurs 0.1.8 corrigés proposent **CyMD** comme nom du dossier final et permettent de choisir un autre emplacement autorisé. Les installations existantes restent à leur place ; données et politique de confiance sont conservées. Voir [les emplacements et le déplacement contrôlé](docs/cyinstaller.md#emplacement-installation). Les binaires applicatifs et la version restent identiques.
+[Télécharger le fichier Markdown d’exemples](exemples-plugins-cymd.md).
 
 Éditeur et lecteur Markdown pour les notes de projet, les guides illustrés et les fichiers README. CyMD réunit une interface familière de bloc-notes, un rendu en direct et des documents locaux sur Windows, macOS, Linux et dans le navigateur.
 
-> **EN DÉVELOPPEMENT · 0.1.8**
+> **EN DÉVELOPPEMENT · 0.1.9**
 >
 > Version de développement avec mises à jour CyInstaller, archives portables complètes et manuel bilingue hors ligne. Gardez une sauvegarde des fichiers importants. Consultez les [notes de version et limites documentées](release-notes.md#changements).
 
@@ -93,6 +93,8 @@ regroupés dans le `.cymd`, ou extraits à côté du `.md`.
 - **Numéros de ligne** en option (bouton `#` ou menu Affichage).
 - **4 vues** : *Live* (par défaut, mise en forme en direct sans afficher les balises Markdown),
   *Côte à côte* (brut + aperçu, défilement synchronisé), *Brut* (texte seul) et *Lecture*.
+- **Rendu Markdown local** pour les diagrammes Mermaid et PlantUML, les graphes Graphviz,
+  les cartes GeoJSON et TopoJSON, les modèles STL ASCII, les formules LaTeX, les encadrés et les notes de bas de page.
 - **Copier-coller** : image collée (capture d'écran…) → ajoutée au document ; HTML d'une page web ou de
   Word → converti en Markdown ; URL collée sur une sélection → lien ; `Ctrl+Shift+V` → texte brut.
 - **Glisser-déposer** d'images, vidéos et fichiers ; un `.md`/`.cymd` déposé est ouvert.
@@ -145,15 +147,15 @@ Les adresses existantes du manuel et de l’aide contextuelle restent valides.
 
 ## Installation
 
-Node.js n’est pas nécessaire pour utiliser l’application téléchargée. Choisissez un paquet dans la [release 0.1.8](https://github.com/MrMybal/CyMD/releases/tag/v0.1.8).
+Node.js n’est pas nécessaire pour utiliser l’application téléchargée. Choisissez un paquet dans la [release 0.1.9](https://github.com/MrMybal/CyMD/releases/tag/v0.1.9).
 
 <a id="formats-distribués"></a>
 
 | Système | Sans installation | Installeur | Architecture |
 | --- | --- | --- | --- |
-| Windows x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-win-x64-portable.zip) | [Setup .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-win-x64-setup.exe) | x64 |
-| macOS | Compilation depuis les sources en 0.1.8 | Aucun paquet compilé localement | — |
-| Linux x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64-portable.zip) | [.run](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64-setup.run) · [.deb](https://github.com/MrMybal/CyMD/releases/download/v0.1.8/CyMD-0.1.8-linux-x64.deb) | x64 |
+| Windows x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-win-x64-portable.zip) | [Setup .exe](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-win-x64-setup.exe) | x64 |
+| macOS | Compilation depuis les sources en 0.1.9 | Aucun paquet compilé localement | — |
+| Linux x64 | [Portable ZIP](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-linux-x64-portable.zip) | [.run](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-linux-x64-setup.run) · [.deb](https://github.com/MrMybal/CyMD/releases/download/v0.1.9/CyMD-0.1.9-linux-x64.deb) | x64 |
 
 
 Les paquets Windows et macOS ne disposent pas de signature de distribution ; les paquets macOS ne sont pas notarisés. Il n’existe pas de version Android native. L’icône des documents `.cymd` est associée par les installeurs Windows et les paquets macOS ; Linux conserve une icône générique et la version Windows portable n’enregistre pas d’association de fichiers.
@@ -292,6 +294,7 @@ Certains paquets déclarés comme dépendances de développement sont intégrés
 | [DOMPurify](https://github.com/cure53/DOMPurify) | [Apache-2.0 OU MPL-2.0](https://github.com/cure53/DOMPurify/blob/main/LICENSE) | Nettoyage HTML à l’exécution. Conditions alternatives MPL-2.0 : [LICENSE-MPL](https://github.com/cure53/DOMPurify/blob/main/LICENSE-MPL). |
 | [fflate](https://github.com/101arrowz/fflate) | [MIT](https://github.com/101arrowz/fflate/blob/master/LICENSE) | Archives ZIP des documents à l’exécution ; génération des ZIP du plugin et du manuel. |
 | [highlight.js](https://github.com/highlightjs/highlight.js) | [BSD-3-Clause](https://github.com/highlightjs/highlight.js/blob/main/LICENSE) | Coloration du code dans les documents affichés. |
+| [Three.js](https://threejs.org/) | [MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE) | Rendu des modèles STL ASCII dans CyMD. |
 | [Lucide / Feather](https://github.com/lucide-icons/lucide) | [ISC + MIT](https://github.com/lucide-icons/lucide/blob/main/LICENSE) | Icônes de l’interface ; les icônes issues de Feather conservent leurs notices MIT. |
 | [Turndown](https://github.com/mixmark-io/turndown) | [MIT](https://github.com/mixmark-io/turndown/blob/master/LICENSE) | Conversion du HTML collé en Markdown ; à l’exécution. |
 | [turndown-plugin-gfm](https://github.com/domchristie/turndown-plugin-gfm) | [MIT](https://github.com/domchristie/turndown-plugin-gfm/blob/master/LICENSE) | Tableaux, tâches et texte barré dans le HTML collé ; à l’exécution. |
@@ -304,7 +307,7 @@ Certains paquets déclarés comme dépendances de développement sont intégrés
 | [@types/turndown](https://github.com/DefinitelyTyped/DefinitelyTyped) | [MIT](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/LICENSE) | Définitions de types utilisées uniquement au développement. |
 | [Vite](https://github.com/vitejs/vite) | [MIT + notices des composants](https://github.com/vitejs/vite/blob/main/packages/vite/LICENSE.md) | Serveur de développement et assemblage de production ; inutile pour lancer les paquets installés. |
 
-Ce tableau répertorie les principaux composants ; il ne remplace pas leurs notices complètes et n’énumère pas toutes les dépendances transitives. Conservez les textes de licence distribués avec Electron, ses composants Chromium/Node.js, CyDoc et les autres paquets intégrés. Le fichier de verrouillage décrit les dépendances résolues. CyDoc utilise ici uniquement son module image ; Three.js et le lecteur mesh ne sont pas inclus.
+Ce tableau répertorie les principaux composants et complète leurs notices de licence. Conservez les textes de licence distribués avec Electron, ses composants Chromium/Node.js, CyDoc et les autres paquets intégrés. Le fichier de verrouillage décrit les dépendances résolues. Le manuel autonome CyDoc utilise son module image.
 
 ## Références et liens
 

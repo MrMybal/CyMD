@@ -70,7 +70,11 @@ test('manual separates human content, public API and assistant notes', () => {
   assert.deepEqual(config.modules, ['image'])
   assert.deepEqual(fs.readdirSync('Documentation').sort(), ['DocAI.md', 'DocData', 'Documentation.html'])
   assert.deepEqual(fs.readdirSync('Documentation/DocData').filter(f => /^media-.*\.js$/.test(f)), ['media-image.js'])
-  assert.ok(!fs.existsSync('node_modules/three'))
+  // The standalone manual and the editor have independent renderers.
+  for (const name of ['viewer.js', 'media-image.js']) {
+    const script = fs.readFileSync(path.join('Documentation/DocData', name), 'utf8')
+    assert.doesNotMatch(script, /three(?:\.module)?(?:\.min)?\.js|THREE\.WebGLRenderer|Multiple instances of Three\.js/i)
+  }
   const html = fs.readFileSync('Documentation/Documentation.html', 'utf8')
   assert.ok(!/<iframe|http-equiv="refresh"/i.test(html))
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.join('Documentation', match[1])))

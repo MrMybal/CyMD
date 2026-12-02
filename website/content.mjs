@@ -5,7 +5,7 @@ en: {
  nav: ['Explore','Tools','Documentation','Downloads'], chapters: ['Views','Writing','Media','Files','Make it yours','Documentation','Download'],
  skip:'Skip to content', language:'Language', menu:'Menu', close:'Close image', expand:'Enlarge', previous:'Previous image', next:'Next image',
  intro:'A small editor. Room for your ideas.', summary:'Write notes, shape a guide or collect a few ideas. CyMD brings Markdown, images and a readable live view together in a familiar notepad.',
- download:'Download CyMD', try:'Open the web editor', status:'v0.1.8 · Early development (0.x)', platforms:'Windows · macOS · Linux', heroCaption:'CyMD / Live view', photoNote:'Real application captures with example documents. Click an image to explore.',
+ download:'Download CyMD', try:'Open the web editor', status:'v0.1.9 · Early development (0.x)', platforms:'Windows · macOS · Linux', heroCaption:'CyMD / Live view', photoNote:'Real application captures with example documents. Click an image to explore.',
  strip:['Markdown, without the clutter.','LIVE RENDERING','.MD + .CYMD','LOCAL FILES','OPEN SOURCE'],
  modesLabel:'01 / FOUR WAYS TO WORK', modesTitle:'Your words. Your view.', modesIntro:'Move between writing, checking the syntax and reading. The document stays the same.',
  modes:[
@@ -22,7 +22,7 @@ en: {
  ],
  mediaLabel:'03 / MORE THAN PLAIN TEXT', mediaTitle:'Give the words some context.',
  mediaText:'Paste a screenshot, drop a file or add an image and choose its display width. Keep instructions, tasks and the visual reference in one document.',
- mediaList:['Images and supported videos inside your notes','Tables, checklists, quotes and highlighted code','Desktop link previews, with cached cards in .cymd'],
+ mediaList:['Images and supported videos inside your notes','Tables, checklists, quotes and highlighted code','Offline diagrams, formulas, maps and ASCII STL models','Desktop link previews, with cached cards in .cymd'],
  mediaFine:'New link previews and online videos need Internet. Playback depends on the supported codec; CyMD does not convert video.',
  mediaAlt:'CyMD Live view containing an embedded image, tasks and formatted text',
  filesLabel:'04 / YOUR DOCUMENTS', filesTitle:'Plain text when you want it. Everything together when you need it.',
@@ -45,7 +45,7 @@ en: {
  pluginLink:'Explore the integration protocol',pluginDownload:'Download the plugin',
  faqTitle:'Before your first note.',
  faq:[
- ['Is this a finished product?','CyMD is at version 0.1.8, in its early 0.x development. The repository does not name a separate alpha or beta channel. Keep backups of important documents.'],
+ ['Is this a finished product?','CyMD is at version 0.1.9, in its early 0.x development. The repository does not name a separate alpha or beta channel. Keep backups of important documents.'],
  ['What changes in the browser?','The web edition can work with .cymd documents, but cannot freely read media beside a plain .md file. Saving uses file-picker support or downloads. New link previews may be limited by CORS. There is no account sync or server-side document storage.'],
  ['How do updates work?','Windows/Linux installations and portable copies use their own CyInstaller engine. GitHub HTTPS and SHA-256 verification needs no release-signing key. Unsaved documents keep their save/cancel prompts; a .deb update installs the verified local package through APT.'],
  ['Can I use it on my phone?','The website is responsive. CyMD currently provides desktop packages and a browser edition; there is no native Android or iOS package.'],
@@ -54,7 +54,7 @@ en: {
  downloadsLabel:'07 / START WITH A NOTE', downloadsTitle:'A home for your next idea.',
  downloadsText:'Choose your desktop package, or try the editor in your browser.',
  installer:'Installer',portable:'Portable', macDetail:'Universal · Intel + Apple Silicon',linuxDetail:'x64 · Debian/Ubuntu for DEB',windowsDetail:'x64 · Windows',
- releaseNote:'Current release: v0.1.8. Windows has no Authenticode signature. No macOS package was built locally. Windows/Linux setup and complete portable ZIPs use GitHub HTTPS/SHA-256, without a cryptographic release signature.',
+ releaseNote:'Current release: v0.1.9. Windows has no Authenticode signature. No macOS package was built locally. Windows/Linux setup and complete portable ZIPs use GitHub HTTPS/SHA-256, without a cryptographic release signature.',
  release:'All releases & release notes', footer:'Made by Cyberalien. For notes worth keeping.',license:'License', source:'Source code',top:'Back to top',
 }};
 export const fr = {
@@ -63,7 +63,7 @@ export const fr = {
  nav:['Découvrir','Outils','Documentation','Téléchargements'],chapters:['Les vues','Écrire','Médias','Fichiers','À votre façon','Documentation','Télécharger'],
  skip:'Aller au contenu',language:'Langue',menu:'Menu',close:'Fermer l’image',expand:'Agrandir',previous:'Image précédente',next:'Image suivante',
  intro:'Un petit éditeur. De la place pour vos idées.',summary:'Prenez des notes, rédigez un guide ou rassemblez quelques idées. CyMD réunit Markdown, images et rendu en direct dans un bloc-notes familier.',
- download:'Télécharger CyMD',try:'Ouvrir l’éditeur web',status:'v0.1.8 · Version initiale (0.x)',platforms:'Windows · macOS · Linux',heroCaption:'CyMD / Vue Live',photoNote:'Vraies captures du logiciel avec des documents d’exemple. Cliquez sur une image pour l’explorer.',
+ download:'Télécharger CyMD',try:'Ouvrir l’éditeur web',status:'v0.1.9 · Version initiale (0.x)',platforms:'Windows · macOS · Linux',heroCaption:'CyMD / Vue Live',photoNote:'Vraies captures du logiciel avec des documents d’exemple. Cliquez sur une image pour l’explorer.',
  strip:['Le Markdown, en toute simplicité.','RENDU LIVE','.MD + .CYMD','FICHIERS LOCAUX','OPEN SOURCE'],
  modesLabel:'01 / QUATRE FAÇONS DE TRAVAILLER',modesTitle:'Vos mots. Votre vue.',modesIntro:'Passez de l’écriture à la syntaxe, puis à la lecture. Le document reste le même.',
  modes:[
@@ -80,7 +80,7 @@ export const fr = {
  ],
  mediaLabel:'03 / PLUS QUE DU TEXTE',mediaTitle:'Donnez du contexte à vos mots.',
  mediaText:'Collez une capture, glissez un fichier ou ajoutez une image en choisissant sa largeur. Réunissez les instructions, les tâches et leur référence visuelle dans le même document.',
- mediaList:['Images et vidéos compatibles dans les notes','Tableaux, tâches, citations et code coloré','Aperçus de liens sur bureau, cartes en cache dans .cymd'],
+ mediaList:['Images et vidéos compatibles dans les notes','Tableaux, tâches, citations et code coloré','Diagrammes, formules, cartes et modèles STL ASCII hors ligne','Aperçus de liens sur bureau, cartes en cache dans .cymd'],
  mediaFine:'Les nouveaux aperçus de liens et les vidéos en ligne nécessitent Internet. La lecture dépend du codec ; CyMD ne convertit pas les vidéos.',
  mediaAlt:'Vue Live de CyMD contenant une image intégrée, des tâches et du texte mis en forme',
  filesLabel:'04 / VOS DOCUMENTS',filesTitle:'Du texte simple. Ou tout dans un fichier.',
@@ -103,7 +103,7 @@ export const fr = {
  pluginLink:'Découvrir le protocole d’intégration',pluginDownload:'Télécharger le plugin',
  faqTitle:'Avant votre première note.',
  faq:[
- ['Est-ce une version finale ?','CyMD est en version 0.1.8, au début de son développement 0.x. Le dépôt ne définit pas de canal alpha ou bêta distinct. Gardez une sauvegarde des documents importants.'],
+ ['Est-ce une version finale ?','CyMD est en version 0.1.9, au début de son développement 0.x. Le dépôt ne définit pas de canal alpha ou bêta distinct. Gardez une sauvegarde des documents importants.'],
  ['Quelles sont les limites du navigateur ?','La version web utilise les documents .cymd, mais ne peut pas lire librement les médias voisins d’un fichier .md. L’enregistrement utilise le sélecteur de fichiers ou un téléchargement. Les nouveaux aperçus peuvent être limités par CORS. Il n’y a ni synchronisation de comptes ni stockage des documents sur un serveur.'],
  ['Comment fonctionnent les mises à jour ?','Les installations et copies portables Windows/Linux utilisent leur moteur CyInstaller local, avec HTTPS GitHub et SHA-256, sans clé de signature de release. Les demandes d’enregistrement/annulation restent actives ; le .deb vérifié est installé localement par APT.'],
  ['Puis-je l’utiliser sur mon téléphone ?','Le site s’adapte aux petits écrans. CyMD propose actuellement des paquets de bureau et une version navigateur ; il n’existe pas de paquet natif Android ou iOS.'],
@@ -112,7 +112,7 @@ export const fr = {
  downloadsLabel:'07 / TOUT COMMENCE PAR UNE NOTE',downloadsTitle:'Un endroit pour votre prochaine idée.',
  downloadsText:'Choisissez votre version de bureau ou essayez l’éditeur dans votre navigateur.',
  installer:'Installeur',portable:'Portable',macDetail:'Universal · Intel et Apple Silicon',linuxDetail:'x64 · DEB pour Debian/Ubuntu',windowsDetail:'x64 · Windows',
- releaseNote:'Version actuelle : v0.1.8. Windows n’utilise pas Authenticode. Aucun paquet macOS n’a été compilé localement. Les setups et ZIP portables complets Windows/Linux utilisent HTTPS GitHub/SHA-256, sans signature cryptographique de release.',
+ releaseNote:'Version actuelle : v0.1.9. Windows n’utilise pas Authenticode. Aucun paquet macOS n’a été compilé localement. Les setups et ZIP portables complets Windows/Linux utilisent HTTPS GitHub/SHA-256, sans signature cryptographique de release.',
  release:'Toutes les versions et leurs nouveautés',footer:'Créé par Cyberalien. Pour les notes à garder.',license:'Licence',source:'Code source',top:'Retour en haut'
 };
 export const locales = { en:content.en, fr };
